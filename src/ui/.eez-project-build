@@ -1,0 +1,23 @@
+{
+  "files": [
+    "actions.h",
+    "eez-flow.cpp",
+    "eez-flow.h",
+    "fonts.h",
+    "images.c",
+    "images.h",
+    "screens.c",
+    "screens.h",
+    "structs.h",
+    "styles.c",
+    "styles.h",
+    "ui.c",
+    "ui.h",
+    "ui_font_inter18_bold.c",
+    "ui_font_inter28_extra_bold.c",
+    "ui_image_c.c",
+    "ui_image_icon_payment_failed.c",
+    "ui_image_icon_payment_pending.c",
+    "vars.h"
+  ]
+}
