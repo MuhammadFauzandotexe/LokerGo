@@ -12,8 +12,8 @@
 
 objects_t objects;
 
-static const char *screen_names[] = { "ProductPage", "HomePage", "QRISPage", "PaymentSuccessPage", "DeviceSetupPage", "Main", "PaymentFailedPage" };
-static const char *object_names[] = { "product_page", "home_page", "qris_page", "payment_success_page", "device_setup_page", "main", "payment_failed_page", "product_list_container", "obj0", "obj1", "obj2", "product_detail_panel", "obj3", "obj4", "obj5", "obj6", "product_selected_name", "product_selected_price", "product_loading", "obj7", "obj8", "obj9", "obj10", "obj11", "obj12", "obj13", "obj14", "obj15", "obj16", "obj17", "obj18", "obj19", "obj20", "obj21", "obj22", "obj23", "obj24", "obj25", "obj26", "obj27", "obj28", "obj29", "obj30", "obj31", "obj32", "obj33", "obj34", "obj35", "obj36", "obj37", "obj38", "obj39" };
+static const char *screen_names[] = { "ProductPage", "HomePage", "QRISPage", "PaymentSuccessPage", "DeviceSetupPage", "PendingPage", "PaymentFailedPage", "RoomSelectionPage", "Beranda" };
+static const char *object_names[] = { "product_page", "home_page", "qris_page", "payment_success_page", "device_setup_page", "pending_page", "payment_failed_page", "room_selection_page", "beranda", "product_list_container", "obj0", "obj1", "obj2", "product_detail_panel", "obj3", "obj4", "obj5", "obj6", "product_selected_name", "product_selected_price", "product_loading", "obj7", "obj8", "obj9", "obj10", "obj11", "obj12", "obj13", "obj14", "obj15", "obj16", "obj17", "obj18", "obj19", "obj20", "obj21", "obj22", "obj23", "obj24", "obj25", "obj26", "obj27", "obj28", "obj29", "obj30", "obj31", "obj32", "obj33", "obj34", "obj35", "obj36", "obj37", "obj38", "obj39", "obj40", "obj41", "obj42", "obj43", "obj44", "obj45", "obj46", "obj47", "obj48", "obj49" };
 
 //
 // Event handlers
@@ -582,11 +582,11 @@ void tick_screen_device_setup_page() {
     (void)flowState;
 }
 
-void create_screen_main() {
+void create_screen_pending_page() {
     void *flowState = getFlowState(0, 5);
     (void)flowState;
     lv_obj_t *obj = lv_obj_create(0);
-    objects.main = obj;
+    objects.pending_page = obj;
     lv_obj_set_pos(obj, 0, 0);
     lv_obj_set_size(obj, 272, 480);
     {
@@ -678,10 +678,10 @@ void create_screen_main() {
         }
     }
     
-    tick_screen_main();
+    tick_screen_pending_page();
 }
 
-void tick_screen_main() {
+void tick_screen_pending_page() {
     void *flowState = getFlowState(0, 5);
     (void)flowState;
 }
@@ -787,6 +787,157 @@ void tick_screen_payment_failed_page() {
     (void)flowState;
 }
 
+void create_screen_room_selection_page() {
+    void *flowState = getFlowState(0, 7);
+    (void)flowState;
+    lv_obj_t *obj = lv_obj_create(0);
+    objects.room_selection_page = obj;
+    lv_obj_set_pos(obj, 0, 0);
+    lv_obj_set_size(obj, 272, 480);
+    
+    tick_screen_room_selection_page();
+}
+
+void tick_screen_room_selection_page() {
+    void *flowState = getFlowState(0, 7);
+    (void)flowState;
+}
+
+void create_screen_beranda() {
+    void *flowState = getFlowState(0, 8);
+    (void)flowState;
+    lv_obj_t *obj = lv_obj_create(0);
+    objects.beranda = obj;
+    lv_obj_set_pos(obj, 0, 0);
+    lv_obj_set_size(obj, 272, 480);
+    {
+        lv_obj_t *parent_obj = obj;
+        {
+            lv_obj_t *obj = lv_btn_create(parent_obj);
+            objects.obj40 = obj;
+            lv_obj_set_pos(obj, 20, 330);
+            lv_obj_set_size(obj, 232, 52);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0x4f9ed6), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_grad_color(obj, lv_color_hex(0xd1e0ed), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    lv_obj_set_pos(obj, 0, 0);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "MULAI BELANJA ");
+                }
+            }
+        }
+        {
+            lv_obj_t *obj = lv_bar_create(parent_obj);
+            objects.obj41 = obj;
+            lv_obj_set_pos(obj, 12, 12);
+            lv_obj_set_size(obj, 248, 34);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_color(obj, lv_color_hex(0xd1e0ed), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 12, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_width(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj42 = obj;
+                    lv_obj_set_pos(obj, 190, 11);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_10, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0x617a8f), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "WiFi ON");
+                }
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj43 = obj;
+                    lv_obj_set_pos(obj, 158, 11);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0x617a8f), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_10, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "12:45");
+                }
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj44 = obj;
+                    lv_obj_set_pos(obj, 14, 8);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0x17293b), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "SNAP•SHOP");
+                }
+            }
+        }
+        {
+            lv_obj_t *obj = lv_label_create(parent_obj);
+            objects.obj45 = obj;
+            lv_obj_set_pos(obj, 12, 449);
+            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_decor(obj, LV_TEXT_DECOR_UNDERLINE, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_color(obj, lv_color_hex(0x617a8f), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(obj, "Cara Pembelian ");
+        }
+        {
+            lv_obj_t *obj = lv_label_create(parent_obj);
+            objects.obj46 = obj;
+            lv_obj_set_pos(obj, 153, 449);
+            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            lv_obj_set_style_text_font(obj, &lv_font_montserrat_12, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_decor(obj, LV_TEXT_DECOR_UNDERLINE, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_color(obj, lv_color_hex(0x617a8f), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(obj, "Customer Service");
+        }
+        {
+            lv_obj_t *obj = lv_label_create(parent_obj);
+            objects.obj47 = obj;
+            lv_obj_set_pos(obj, 20, 101);
+            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            lv_obj_set_style_text_font(obj, &ui_font_inter28_extra_bold, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_color(obj, lv_color_hex(0x617a8f), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(obj, "Find a tiny\ntreasure today.");
+        }
+        {
+            lv_obj_t *obj = lv_label_create(parent_obj);
+            objects.obj48 = obj;
+            lv_obj_set_pos(obj, 20, 68);
+            lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+            lv_obj_set_style_text_color(obj, lv_color_hex(0x17293b), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_label_set_text_static(obj, "HELLO, FILM FRIEND!");
+        }
+        {
+            lv_obj_t *obj = lv_btn_create(parent_obj);
+            objects.obj49 = obj;
+            lv_obj_set_pos(obj, 20, 255);
+            lv_obj_set_size(obj, 232, 52);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0x4f9ed6), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_grad_color(obj, lv_color_hex(0xd1e0ed), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 16, LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    lv_obj_t *obj = lv_label_create(parent_obj);
+                    lv_obj_set_pos(obj, 0, 0);
+                    lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
+                    lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_label_set_text_static(obj, "MULAI BELANJA ");
+                }
+            }
+        }
+    }
+    
+    tick_screen_beranda();
+}
+
+void tick_screen_beranda() {
+    void *flowState = getFlowState(0, 8);
+    (void)flowState;
+}
+
 typedef void (*tick_screen_func_t)();
 tick_screen_func_t tick_screen_funcs[] = {
     tick_screen_product_page,
@@ -794,11 +945,13 @@ tick_screen_func_t tick_screen_funcs[] = {
     tick_screen_qris_page,
     tick_screen_payment_success_page,
     tick_screen_device_setup_page,
-    tick_screen_main,
+    tick_screen_pending_page,
     tick_screen_payment_failed_page,
+    tick_screen_room_selection_page,
+    tick_screen_beranda,
 };
 void tick_screen(int screen_index) {
-    if (screen_index >= 0 && screen_index < 7) {
+    if (screen_index >= 0 && screen_index < 9) {
         tick_screen_funcs[screen_index]();
     }
 }
@@ -901,6 +1054,8 @@ void create_screens() {
     create_screen_qris_page();
     create_screen_payment_success_page();
     create_screen_device_setup_page();
-    create_screen_main();
+    create_screen_pending_page();
     create_screen_payment_failed_page();
+    create_screen_room_selection_page();
+    create_screen_beranda();
 }
