@@ -110,50 +110,7 @@
   },
   "variables": {
     "objID": "c6c71e16-53e1-217f-d03b-cef56c6b037a",
-    "globalVariables": [
-      {
-        "objID": "ea32ae7b-30ba-4806-85ef-97f70c818676",
-        "name": "lokergo_loker",
-        "type": "string",
-        "defaultValue": "\"L01\"",
-        "native": false
-      },
-      {
-        "objID": "bdf6e583-dfe8-4d4b-ae1c-1f30f7e6f16f",
-        "name": "lokergo_hp",
-        "type": "string",
-        "defaultValue": "\"\"",
-        "native": false
-      },
-      {
-        "objID": "23c406a3-945d-4973-8990-48c6baf05067",
-        "name": "lokergo_pin_baru",
-        "type": "string",
-        "defaultValue": "\"\"",
-        "native": false
-      },
-      {
-        "objID": "9393af5e-793b-481f-9628-98e0606f7729",
-        "name": "lokergo_pin_ulang",
-        "type": "string",
-        "defaultValue": "\"\"",
-        "native": false
-      },
-      {
-        "objID": "3cd7928a-b8b0-47aa-bf08-449b0c90e75e",
-        "name": "lokergo_pin_ambil",
-        "type": "string",
-        "defaultValue": "\"\"",
-        "native": false
-      },
-      {
-        "objID": "f1e2c0d6-1a7b-4027-899b-30679720da71",
-        "name": "lokergo_asal_bantuan",
-        "type": "string",
-        "defaultValue": "\"Beranda\"",
-        "native": false
-      }
-    ],
+    "globalVariables": [],
     "structures": [],
     "enums": []
   },
@@ -1763,14 +1720,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "b1a2ce44-235a-463d-95c9-4d80e3e7ee04",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -2015,9 +1965,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "lokergo_loker + \"  -  Rp5.000\"",
-              "textType": "expression",
-              "previewValue": "L01  -  Rp5.000"
+              "text": "L01  -  Rp5.000",
+              "textType": "literal"
             },
             {
               "objID": "7b0fdeb5-4b67-4622-ba7d-9794b22b1877",
@@ -2673,14 +2622,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "a0d3c837-fb0f-4e3b-a289-f1ed0976f275",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -2750,148 +2692,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "e51f1302-f606-4891-9766-c2a1d64529e3",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "852736e5-83ce-41ae-a9d0-e846838e0389",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "294a400d-ef25-4c40-8f57-75c31350be75",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "1d311370-cc54-4b77-9ac7-dad45030df29",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "d77bb962-39e8-4d11-882d-8851cd247281",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "30f500a8-27c3-4c37-9d07-5377a499d546",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "15bc1811-5fd0-49c8-b805-790c9b69081b",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "8477c320-3991-4624-8e4e-4cbcae1da35a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "0dae1246-0c5e-4a97-ab58-6cce413be3dd",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "02e1de40-c1e1-4002-b870-75b21769029a",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "8a099688-37b7-461d-8f9a-b35c05dad144",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "3451ecbf-3c08-41db-abb7-be1a6984775d",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "78228f2e-8e76-4e77-a4ef-227d9dd4323e",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "5f944b91-e239-4b92-9368-f1b2e80f9d10",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "304ca3ca-0faa-49f7-a3a8-d405d1177859",
-          "source": "48203e8f-32df-479b-8178-583a900cd624",
-          "output": "CLICKED",
-          "target": "e51f1302-f606-4891-9766-c2a1d64529e3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "883ecf96-6e36-460f-abcd-587d3765f329",
-          "source": "e51f1302-f606-4891-9766-c2a1d64529e3",
-          "output": "@seqout",
-          "target": "30f500a8-27c3-4c37-9d07-5377a499d546",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "2ee4a73f-a6c2-4e6d-897d-1bbd9bd901e1",
-          "source": "75d2a41c-df5f-4c99-87c9-4ada8dfb0fc9",
-          "output": "CLICKED",
-          "target": "8477c320-3991-4624-8e4e-4cbcae1da35a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "aeed0839-a65a-4b1c-a507-8b9d766fb3b7",
-          "source": "8477c320-3991-4624-8e4e-4cbcae1da35a",
-          "output": "@seqout",
-          "target": "78228f2e-8e76-4e77-a4ef-227d9dd4323e",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": [],
@@ -3250,9 +3053,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "\"Buka pintu \" + lokergo_loker",
-                  "textType": "expression",
-                  "previewValue": "Buka pintu L01"
+                  "text": "Buka pintu L01",
+                  "textType": "literal"
                 },
                 {
                   "objID": "b5f8e1dd-0c05-4a13-840e-ed6551a21d41",
@@ -3683,14 +3485,7 @@
             "childStyles": []
           },
           "timeline": [],
-          "eventHandlers": [
-            {
-              "objID": "5aaafa95-1a13-4fa9-b3ac-91ecf14b6ff1",
-              "eventName": "SCREEN_LOADED",
-              "handlerType": "flow",
-              "userData": 0
-            }
-          ],
+          "eventHandlers": [],
           "leftUnit": "px",
           "topUnit": "px",
           "widthUnit": "px",
@@ -3726,39 +3521,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "35e9ff3d-f7e7-467f-afee-429be643e0ca",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "1877cb55-08f3-43c5-bd2b-16851f111682",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "aa9f040f-2dee-4056-aa2d-d3d990c4e95d",
-          "source": "e5eda44f-4403-4d63-e4f1-4a123aaa6cd4",
-          "output": "SCREEN_LOADED",
-          "target": "35e9ff3d-f7e7-467f-afee-429be643e0ca",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": [],
@@ -4348,14 +4113,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "bcc93742-9c41-45ed-a5c9-27abbd54b557",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -4725,14 +4483,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "edff825c-0c89-4395-a911-64993dad8ed4",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -5052,14 +4803,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "f6e48c1f-1c0d-4eaa-8e97-02115287090f",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -5220,14 +4964,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "b1adf060-5f6e-4e5d-8bbc-f34524116cab",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -5455,246 +5192,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "df2286d6-8ac8-4eea-a1b3-6972b451f737",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "140739ef-8267-43cf-b500-d1e0624adbea",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "3b1f4ac2-8ae2-4c5c-a26b-cd9ffa1da568",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "50618b48-b91b-4d57-a1ef-124c8f9076ed",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "9daca9d8-1463-4f67-a246-f87288e09275",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "f29c1230-826f-47c7-b5cd-a2ffe0f76ee8",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "167fed82-7b34-40c0-b8ea-8529a8706fb3",
-              "variable": "lokergo_loker",
-              "value": "\"L01\""
-            }
-          ]
-        },
-        {
-          "objID": "018fff2b-6886-440c-a739-ff2c4d1f973e",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "3ed24756-214a-441f-988a-40ffd238efc0",
-              "action": "changeScreen",
-              "screen": "LokerGoPhone",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "447ebb59-f66a-4e44-981d-2b066ff26ab4",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "3a1db5ec-e79c-44d5-8dd5-b3c0bc6dd010",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "89f8b166-fe22-4fbc-983d-0aadcc0b1308",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "40764c25-2bbf-4040-aa4b-4a9f8601dd6d",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "af3dafe5-71a2-444f-b7c1-0b5208c5dbec",
-              "variable": "lokergo_loker",
-              "value": "\"L03\""
-            }
-          ]
-        },
-        {
-          "objID": "c31e4c48-720a-40ba-97fb-f24be18c1e40",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "c3c8f6fb-be13-42e6-899a-dd70080ed3fb",
-              "action": "changeScreen",
-              "screen": "LokerGoPhone",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "94daa69c-d8ba-4e0e-abfb-46653b3f9bee",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "10fe331b-4c5b-4408-9a80-611008aa64bb",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "532ae0bc-e19c-4cbb-986b-b31c46dac86b",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "cb7fbd20-6d78-4fad-902a-2c87fe813749",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "c51b39b6-1cf8-42f9-b7fd-3ce94130e41f",
-              "variable": "lokergo_loker",
-              "value": "\"L04\""
-            }
-          ]
-        },
-        {
-          "objID": "686de936-5b7d-4b5f-9261-af119b017656",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "59c81d4d-9c63-4faf-afd6-aaed13c4bbdb",
-              "action": "changeScreen",
-              "screen": "LokerGoPhone",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "358fdcb2-8f5d-44a3-8082-708919839537",
-          "source": "7f39b513-6a45-4949-acd8-7a81acd7b982",
-          "output": "CLICKED",
-          "target": "df2286d6-8ac8-4eea-a1b3-6972b451f737",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "3f49cc58-c12e-4666-be2a-c2d31ecd5c16",
-          "source": "972fc8d1-a420-41e0-ac4c-56aa6d22a78a",
-          "output": "CLICKED",
-          "target": "3b1f4ac2-8ae2-4c5c-a26b-cd9ffa1da568",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "293840cf-8e35-4c5d-a0c2-ca7ae23b999e",
-          "source": "3b1f4ac2-8ae2-4c5c-a26b-cd9ffa1da568",
-          "output": "@seqout",
-          "target": "018fff2b-6886-440c-a739-ff2c4d1f973e",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "a164204a-d178-443c-9e9d-010fc249558b",
-          "source": "3e7dea08-51bd-479f-9bae-110322c6eaa8",
-          "output": "CLICKED",
-          "target": "447ebb59-f66a-4e44-981d-2b066ff26ab4",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "52d32627-bfa6-497d-b97f-109ef45477aa",
-          "source": "447ebb59-f66a-4e44-981d-2b066ff26ab4",
-          "output": "@seqout",
-          "target": "c31e4c48-720a-40ba-97fb-f24be18c1e40",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "2aba9405-b402-4e58-ba25-bcbae5223a61",
-          "source": "915f3b6e-4c06-4781-bb91-6118e598850d",
-          "output": "CLICKED",
-          "target": "94daa69c-d8ba-4e0e-abfb-46653b3f9bee",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "cd1f90b8-7c4c-4f79-863a-0d32e372a52c",
-          "source": "94daa69c-d8ba-4e0e-abfb-46653b3f9bee",
-          "output": "@seqout",
-          "target": "686de936-5b7d-4b5f-9261-af119b017656",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": [],
@@ -6170,14 +5670,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "89edff7f-0091-4f07-996a-bbbf3e587d48",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -6287,14 +5780,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "bf17d061-4560-43a3-a3c3-35b651879309",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -6404,14 +5890,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "0266f794-b66c-4934-8b27-3d1c166894eb",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -6481,202 +5960,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "f52d325b-66c2-42d6-9bbf-b9c1f46adc3c",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "a49bab72-15d0-424a-a647-62ccb8200354",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "b38253cb-17a3-42fd-88e4-d02b91b8c145",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "90168c2f-6e06-4d2d-8a27-c13bdb14a591",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "dc108d2f-fe9b-44d4-a1b2-11b175e5e71a",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "4f1ef98d-6a1f-4fd6-ba8d-13061962a702",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "e1f61ef1-67af-4b58-8089-c6c4fa176be7",
-              "action": "changeScreen",
-              "screen": "RoomSelectionPage",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "9bb48a4e-1c43-468e-b773-7f1324ea7c63",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "27662891-ad3b-411c-8b36-f4f831a5af7f",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "a3d86aaf-6624-4f17-933b-9dc82de6f6bf",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "dd8e48db-3492-42ea-b7e7-94bb62c925e6",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "de8a88f8-5fc3-43e8-8bd3-b354ba329afc",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "0c04d4c8-e04f-47f0-8dda-1a8503414829",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "8db9938e-2db6-4be8-89c2-9842ded9cc2a",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupLocker",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "4ecab7dd-1653-4be2-a238-5b75d12b0f59",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "bb62b8fe-dbe5-478e-b3c1-6287929e2d23",
-              "variable": "lokergo_asal_bantuan",
-              "value": "\"Beranda\""
-            }
-          ]
-        },
-        {
-          "objID": "86f5e26b-c366-4efc-9ca3-1e0249e59bdc",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "12bdad62-0a77-4a3d-9b7d-e455640ad1b9",
-              "action": "changeScreen",
-              "screen": "LokerGoForgotPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "f9be544b-f400-46e8-b742-96c120e45688",
-          "source": "7440c0fe-5241-40c8-b15f-7e9d180099da",
-          "output": "CLICKED",
-          "target": "f52d325b-66c2-42d6-9bbf-b9c1f46adc3c",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "183561ab-fe45-4551-925d-f1650fbaff15",
-          "source": "f52d325b-66c2-42d6-9bbf-b9c1f46adc3c",
-          "output": "@seqout",
-          "target": "4f1ef98d-6a1f-4fd6-ba8d-13061962a702",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "87693289-d8f6-4beb-87ef-b634fa4f3a57",
-          "source": "f7549684-b32a-44e9-b66c-b0ceb8777ec9",
-          "output": "CLICKED",
-          "target": "9bb48a4e-1c43-468e-b773-7f1324ea7c63",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "37f2e643-9f17-4698-a492-8593fe9c8df1",
-          "source": "9bb48a4e-1c43-468e-b773-7f1324ea7c63",
-          "output": "@seqout",
-          "target": "0c04d4c8-e04f-47f0-8dda-1a8503414829",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "4667404a-40dc-4686-9ef3-4322486e0f83",
-          "source": "2357faee-2da6-493f-8e6e-810ad0109d4a",
-          "output": "CLICKED",
-          "target": "4ecab7dd-1653-4be2-a238-5b75d12b0f59",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "6e1258f8-18a6-459b-9846-c300b1337bb8",
-          "source": "4ecab7dd-1653-4be2-a238-5b75d12b0f59",
-          "output": "@seqout",
-          "target": "86f5e26b-c366-4efc-9ca3-1e0249e59bdc",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": [],
@@ -7263,14 +6549,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "cd3fedb7-975f-401a-b22f-f69afa616f08",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -7515,9 +6794,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "lokergo_loker + \"  •  Untuk pemulihan PIN\"",
-              "textType": "expression",
-              "previewValue": "L01  •  Untuk pemulihan PIN"
+              "text": "L01  •  Untuk pemulihan PIN",
+              "textType": "literal"
             },
             {
               "objID": "75fc93cf-f666-408c-80f8-9300e0e4c215",
@@ -7577,9 +6855,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "lokergo_hp == \"\" ? \"Nomor HP\" : lokergo_hp",
-                  "textType": "expression",
-                  "previewValue": "0812 •••• 6789"
+                  "text": "0812 •••• 6789",
+                  "textType": "literal"
                 }
               ],
               "customInputs": [],
@@ -7698,14 +6975,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "ab7df3bc-927b-41c3-b284-72b2e21e03bd",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -7815,14 +7085,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "132f5aad-d084-45f2-83b8-30dd4abdf5e8",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -7932,14 +7195,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "ac5d391b-8cc1-4bff-93f3-77f83420ae47",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8049,14 +7305,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "210f3f8f-0c19-4bf0-be8b-72c8643f496a",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8166,14 +7415,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "9d913926-ec3d-4ba4-a372-04434de4d6a7",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8283,14 +7525,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "68058f5d-7b95-4caf-bb9d-aeccf9b88392",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8400,14 +7635,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "4f21b9f9-cd72-4db3-9e5a-894dfb4cc0b3",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8517,14 +7745,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "db6736cb-0e58-4161-86be-a62c1235b3eb",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8634,14 +7855,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "b7e485e3-187c-4ce9-8a09-357f7ab07d79",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8751,14 +7965,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "3aa1a333-110f-4066-9b08-391f1e352d3c",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8868,14 +8075,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "0b1dc485-a9e8-48cd-9b2a-54bfcc0ec6a6",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -8985,14 +8185,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "5dfeb092-7c14-4c69-9965-31b969f80242",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -9002,7 +8195,7 @@
               "clickableFlagType": "literal",
               "hiddenFlagType": "literal",
               "checkedStateType": "literal",
-              "disabledStateType": "expression",
+              "disabledStateType": "literal",
               "states": "",
               "localStyles": {
                 "objID": "13b369e0-9507-4086-a4e8-71d11df2187c",
@@ -9032,8 +8225,7 @@
                   }
                 }
               },
-              "groupIndex": 0,
-              "disabledState": "!(String.substring(lokergo_hp, 7, 8) != \"\")"
+              "groupIndex": 0
             }
           ],
           "customInputs": [],
@@ -9080,378 +8272,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "bd66633b-cdc2-44b4-a1cc-95e4866c4c0a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "320621c6-8e2a-4839-a0b9-1e008fb1211c",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "26ddb07b-4f87-48be-a561-650f5e236276",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "2076793b-4d37-40c9-88f9-c42673c61ef1",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "fff2007d-d800-4856-9286-d46a5798545e",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "cb89a154-5b9c-4a9a-be40-4fe6600aba3e",
-              "action": "changeScreen",
-              "screen": "RoomSelectionPage",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "23e5836d-e726-4370-a9e5-2500091bc739",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "ecfdb372-2bbb-4186-ba14-fd5b553fd48c",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"1\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "6e056648-f6d0-493a-af3c-ed89b7a6daab",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "d548dbe6-3951-41f5-a9b9-9b85aaf24734",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"2\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "55576836-6032-4d85-bcc1-ffb3b65c24ef",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "425f36fd-f0ac-4c23-8ef5-104472c532fb",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"3\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "3cb74a3f-6ae9-4199-b4f3-a6a970f34937",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "3a5327b7-87ae-41e3-8ba3-4500388d34b6",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"4\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "2d3498d1-7fad-4571-a602-f362d7ac466f",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "1b0b65b5-9b14-4fab-ab76-fd725eecb196",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"5\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "063fb367-69ec-48fe-83bb-7ffefc60c5a5",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 598,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "58a65084-a673-4ce5-b058-ffec587c7b25",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"6\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "f28a0148-7115-4c24-bf0a-8e9746a8394e",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 680,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "1fab5854-8692-436e-8cc0-ad8507b2aaa5",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"7\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "824ea404-b59f-4c01-8b12-e17df7c2df44",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 762,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "efda6864-2ec7-49ca-819f-c1d07786bb2a",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"8\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "45b6bb5e-d779-4b00-ad2f-91fb45cc6284",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "1cbf4049-8efa-4598-a11b-68712ff3e6c5",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"9\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "04d52e4a-37c9-4e5f-92b0-4db390a2151c",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "8b3fa094-987a-4ab8-a0f7-9378b6270fdc",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp + \"0\", 0, 15)"
-            }
-          ]
-        },
-        {
-          "objID": "1977c218-8d76-495a-8d18-347f739ebf12",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "0a055359-6d71-44b3-919d-3b9deee8926e",
-              "variable": "lokergo_hp",
-              "value": "String.substring(lokergo_hp, 0, String.length(lokergo_hp) - 1)"
-            }
-          ]
-        },
-        {
-          "objID": "d719fbd9-879a-41d1-8e53-3a912d5afc63",
-          "type": "LVGLActionComponent",
-          "left": 560,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "858936e5-172a-4495-89df-1831940f04c4",
-              "action": "changeScreen",
-              "screen": "LokerGoCreatePin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "1e6e6eb4-2027-47a7-9485-3342ccb96bb1",
-          "source": "1d0e27f7-9812-4ccd-92ed-07fb96aae4db",
-          "output": "CLICKED",
-          "target": "bd66633b-cdc2-44b4-a1cc-95e4866c4c0a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "217a69fb-c74c-40ee-8d7f-2051ab3de302",
-          "source": "bd66633b-cdc2-44b4-a1cc-95e4866c4c0a",
-          "output": "@seqout",
-          "target": "fff2007d-d800-4856-9286-d46a5798545e",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "5b466be5-fcd2-4b51-9fd9-19f710a211c6",
-          "source": "d30d1b87-9bab-4bda-8ffc-dcc90929f3d1",
-          "output": "CLICKED",
-          "target": "23e5836d-e726-4370-a9e5-2500091bc739",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "12627f80-6c67-41fd-b067-d4ae764d5e6f",
-          "source": "ec37dfa3-f56a-487d-b9b5-3ed5b89944c7",
-          "output": "CLICKED",
-          "target": "6e056648-f6d0-493a-af3c-ed89b7a6daab",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "68279fcc-5201-46dc-b75b-39fa07adafe3",
-          "source": "f8f19e4f-118b-48bd-82a5-6100268c18cc",
-          "output": "CLICKED",
-          "target": "55576836-6032-4d85-bcc1-ffb3b65c24ef",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "be7e6829-7bfc-425a-9c8a-b561cf523029",
-          "source": "9bad07a1-862d-4a9c-9f8a-4be0029a04c9",
-          "output": "CLICKED",
-          "target": "3cb74a3f-6ae9-4199-b4f3-a6a970f34937",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "84df10cb-364e-4261-97ef-a7363e8ef901",
-          "source": "1d7c24a9-2127-4a34-ac85-d89259ff470f",
-          "output": "CLICKED",
-          "target": "2d3498d1-7fad-4571-a602-f362d7ac466f",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "9eaf0bcc-1923-453b-83e6-aae0da32cf1e",
-          "source": "14992aba-82ff-4d93-9c25-8dcc29aa458d",
-          "output": "CLICKED",
-          "target": "063fb367-69ec-48fe-83bb-7ffefc60c5a5",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "b863b367-9be6-4b29-890e-43ed2f8c9cc8",
-          "source": "791ecb29-ac65-48c5-8115-9c18f6ea0248",
-          "output": "CLICKED",
-          "target": "f28a0148-7115-4c24-bf0a-8e9746a8394e",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "87a47ee8-1038-478a-be47-9e36ddb3404d",
-          "source": "8a89e22a-02f2-46cc-9730-6cfbcb8c850c",
-          "output": "CLICKED",
-          "target": "824ea404-b59f-4c01-8b12-e17df7c2df44",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "bedd4b51-3b4b-4d0b-8959-30bbeabe48f3",
-          "source": "5b6da64a-54cc-4d7a-ab1d-6bc86c1087ec",
-          "output": "CLICKED",
-          "target": "45b6bb5e-d779-4b00-ad2f-91fb45cc6284",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "5b5d1c62-c855-4bad-8d57-a091474973e9",
-          "source": "1ce39768-a498-4466-b49a-8933a22edd08",
-          "output": "CLICKED",
-          "target": "04d52e4a-37c9-4e5f-92b0-4db390a2151c",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "14ac85d5-5f6f-4dc3-93f4-8a9caa09109e",
-          "source": "fffabb96-28cf-4907-a71f-d638d5c259b3",
-          "output": "CLICKED",
-          "target": "1977c218-8d76-495a-8d18-347f739ebf12",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "eaaa9096-d783-419b-8471-a9984119439d",
-          "source": "8e31f3d2-bc3d-401b-8c38-a07b1568ecd0",
-          "output": "CLICKED",
-          "target": "d719fbd9-879a-41d1-8e53-3a912d5afc63",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -9546,14 +8369,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "07c8e250-3a01-48f2-942c-2f79d5db73bf",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -9798,9 +8614,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "lokergo_loker + \"  •  Masukkan 6 angka\"",
-              "textType": "expression",
-              "previewValue": "L01  •  Masukkan 6 angka"
+              "text": "L01  •  Masukkan 6 angka",
+              "textType": "literal"
             },
             {
               "objID": "9b1f8e28-febf-4761-bf80-15bcc266277f",
@@ -9860,9 +8675,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "(String.substring(lokergo_pin_baru, 0, 1) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_baru, 1, 2) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_baru, 2, 3) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_baru, 3, 4) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_baru, 4, 5) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_baru, 5, 6) != \"\" ? \"•\" : \"_\")",
-                  "textType": "expression",
-                  "previewValue": "•  •  •  •  •  •"
+                  "text": "•  •  •  •  •  •",
+                  "textType": "literal"
                 }
               ],
               "customInputs": [],
@@ -9981,14 +8795,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "f0c25888-35d0-42fe-b5fc-ace2cb0d90bf",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10098,14 +8905,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "7658b339-6437-42a9-ae24-52a40318eb2e",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10215,14 +9015,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "a8d1d70a-3000-40c4-9784-cd93334d2b73",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10332,14 +9125,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "8f55b714-1d22-4da3-8594-1e35c3044207",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10449,14 +9235,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "4425b09c-8e00-4cb7-8fbc-e109cd22a2dd",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10566,14 +9345,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "188145d7-5879-4774-a55d-ecf9fd7f4e13",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10683,14 +9455,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "797854be-497a-4d65-b7df-18293ed12502",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10800,14 +9565,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "899a8672-01d2-4e5d-b3ff-a4536d2a2f76",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -10917,14 +9675,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "55628144-5818-4e41-9ec8-eef29d492a53",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -11034,14 +9785,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "053cdd1c-7466-451c-a130-03a7f4829457",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -11151,14 +9895,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "e8f7ff9b-9936-4ee6-95a5-0da74b8c5043",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -11268,14 +10005,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "9a5ddf3b-7efc-46eb-80db-828bc65fed7e",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -11285,7 +10015,7 @@
               "clickableFlagType": "literal",
               "hiddenFlagType": "literal",
               "checkedStateType": "literal",
-              "disabledStateType": "expression",
+              "disabledStateType": "literal",
               "states": "",
               "localStyles": {
                 "objID": "b4914d87-642c-48c2-9347-e76f2ba88251",
@@ -11315,8 +10045,7 @@
                   }
                 }
               },
-              "groupIndex": 0,
-              "disabledState": "!(String.substring(lokergo_pin_baru, 5, 6) != \"\")"
+              "groupIndex": 0
             }
           ],
           "customInputs": [],
@@ -11363,398 +10092,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "bd67eab6-2280-4810-a1ed-383ac7cc381c",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "be679b65-42e6-4509-94fe-0abc5ea89b9d",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "8d7cdfd9-2fc9-42e3-8fe9-6c3ef141bd89",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "3b73a800-0b87-47c0-b48c-4a385c19768d",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "cd5e5a03-e29f-498e-b876-5fd301795752",
-              "action": "changeScreen",
-              "screen": "LokerGoPhone",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "00be58b2-3993-4ea8-989a-dee6b62223dd",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "a155bc22-0f61-404f-b6d3-bacef0302431",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"1\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "88a0411e-7998-4cee-8528-d7443a3f9931",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "53c64a8d-e303-4d6c-957a-2e006eae49d9",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"2\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "89d928c9-18dc-41f1-911f-ad5fdf9ce812",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "bf2f8f08-018b-4afe-8252-4d30e365fcef",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"3\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "fd793c01-3f14-47d8-ab27-e9296a98a46d",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "d1670ccd-66e0-48a2-ba3c-e9dde1f30cbb",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"4\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "2e5ab1e8-6742-4e58-aa3f-e1e391221016",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "6cbf4ea9-35e2-4842-b933-695506c02171",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"5\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "c318f632-ae55-4725-910b-a381031c7ee4",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 598,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "c2a3ebd8-a83f-4548-bc67-b410a0fff1d8",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"6\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "414a1b89-6468-4913-aa46-98094bf9db46",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 680,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "ac8f1b95-045e-42a4-9292-9ecef99940dd",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"7\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "98a9994a-16b5-4ddf-85a5-afa4cf4e2623",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 762,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "e1911a13-ad20-4b53-84c5-056ae859ca9b",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"8\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "d442b873-78e0-4c4e-bf1c-467c4354d533",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "5ac4312a-6a4f-40ef-88eb-fe090a73ce83",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"9\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "d168e8e2-8cf9-4383-ba80-a8ba198f4799",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "b2b9bde3-e60c-4b3d-ae04-ed2cb7e98d3c",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru + \"0\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "d93d286b-5490-4788-b75d-cd968432bbbe",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "544782b6-0e03-443d-90c3-04aef082f2da",
-              "variable": "lokergo_pin_baru",
-              "value": "String.substring(lokergo_pin_baru, 0, String.length(lokergo_pin_baru) - 1)"
-            }
-          ]
-        },
-        {
-          "objID": "fdfe29da-dcf1-4cf5-8b7f-a37b6094605a",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "63f344a3-8ec3-4160-884f-1d1e44df3f4d",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "8cb62a3a-72c7-463c-b70c-3142da78ec80",
-          "type": "LVGLActionComponent",
-          "left": 560,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "84eeec85-cb78-478e-a460-e4c1525ce809",
-              "action": "changeScreen",
-              "screen": "LokerGoConfirmPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "7f24121c-805c-4a5c-9763-f96d2fb618fd",
-          "source": "2576053e-947a-4785-bdb4-f3f69a17bb84",
-          "output": "CLICKED",
-          "target": "bd67eab6-2280-4810-a1ed-383ac7cc381c",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "50231b70-b807-42c0-b35a-f46375394ee6",
-          "source": "bd67eab6-2280-4810-a1ed-383ac7cc381c",
-          "output": "@seqout",
-          "target": "3b73a800-0b87-47c0-b48c-4a385c19768d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "fece1e34-6243-4f1f-9107-f63f73b3b7bf",
-          "source": "c1b924ca-f5aa-440a-a0b8-4dcf7923677a",
-          "output": "CLICKED",
-          "target": "00be58b2-3993-4ea8-989a-dee6b62223dd",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "0e7e4d5b-c0e5-4a65-a9c6-dd1b4f9e945e",
-          "source": "f2ef9beb-9cad-4797-9bc4-a96cdb42e02d",
-          "output": "CLICKED",
-          "target": "88a0411e-7998-4cee-8528-d7443a3f9931",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "eb05a808-a4ac-4ae9-be28-bba05a357708",
-          "source": "b452b1d5-0772-4c83-84b2-b6ce6b328427",
-          "output": "CLICKED",
-          "target": "89d928c9-18dc-41f1-911f-ad5fdf9ce812",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "ebdcf938-959e-4af4-a12f-bf7404856cda",
-          "source": "afb7273b-97fd-4789-bb84-ad1c5b48a0f6",
-          "output": "CLICKED",
-          "target": "fd793c01-3f14-47d8-ab27-e9296a98a46d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "b1a7ab11-25ca-4f3e-b3f5-324f4273b757",
-          "source": "bb8b064d-9007-40d7-93b8-08e5dc145ba8",
-          "output": "CLICKED",
-          "target": "2e5ab1e8-6742-4e58-aa3f-e1e391221016",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "3afc7877-1614-41c4-b89a-81cb4457742d",
-          "source": "7d50a847-7e22-42f1-affd-533abaee3fa0",
-          "output": "CLICKED",
-          "target": "c318f632-ae55-4725-910b-a381031c7ee4",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "f660fa60-4172-4172-93e5-29608c6ada21",
-          "source": "073b4c51-33e7-4ba0-8bef-ad7d75f4ab60",
-          "output": "CLICKED",
-          "target": "414a1b89-6468-4913-aa46-98094bf9db46",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "97053acd-af1f-4bae-b732-095b58fa061f",
-          "source": "6303fbca-e76e-49c3-be6c-87cb50cff086",
-          "output": "CLICKED",
-          "target": "98a9994a-16b5-4ddf-85a5-afa4cf4e2623",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "64036410-02d4-4a93-aa09-f4f70648c913",
-          "source": "e82e4b9d-5872-4382-95e6-602dc1b7e32f",
-          "output": "CLICKED",
-          "target": "d442b873-78e0-4c4e-bf1c-467c4354d533",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "d2c254be-b3a8-4294-b3ca-fcb08a368fc3",
-          "source": "2efa587b-141a-4c3b-a126-17b5b25ffa2a",
-          "output": "CLICKED",
-          "target": "d168e8e2-8cf9-4383-ba80-a8ba198f4799",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "75cae131-faa0-4c64-9497-c557d5ea8b98",
-          "source": "896b6891-c9fd-43c0-bc42-73ec5baed675",
-          "output": "CLICKED",
-          "target": "d93d286b-5490-4788-b75d-cd968432bbbe",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "2be8d8fd-92e3-43a0-8827-ba2c0e20e014",
-          "source": "c1dc8edf-e675-4905-b78e-5ec4a7442409",
-          "output": "CLICKED",
-          "target": "fdfe29da-dcf1-4cf5-8b7f-a37b6094605a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "c21d56db-7b8d-4bc4-ac3e-17abcbbdcf97",
-          "source": "fdfe29da-dcf1-4cf5-8b7f-a37b6094605a",
-          "output": "@seqout",
-          "target": "8cb62a3a-72c7-463c-b70c-3142da78ec80",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -11849,14 +10189,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "955b2a47-d74c-4415-9750-eae3e6246f24",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12101,9 +10434,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "String.substring(lokergo_pin_ulang, 5, 6) != \"\" && lokergo_pin_ulang != lokergo_pin_baru ? \"PIN berbeda. Coba lagi.\" : lokergo_loker + \"  •  Konfirmasi PIN Anda\"",
-              "textType": "expression",
-              "previewValue": "L01  •  Konfirmasi PIN Anda"
+              "text": "L01  •  Konfirmasi PIN Anda",
+              "textType": "literal"
             },
             {
               "objID": "a9060336-0726-4eb9-8ca3-188ef81b0c1c",
@@ -12163,9 +10495,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "(String.substring(lokergo_pin_ulang, 0, 1) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ulang, 1, 2) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ulang, 2, 3) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ulang, 3, 4) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ulang, 4, 5) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ulang, 5, 6) != \"\" ? \"•\" : \"_\")",
-                  "textType": "expression",
-                  "previewValue": "•  •  •  •  •  •"
+                  "text": "•  •  •  •  •  •",
+                  "textType": "literal"
                 }
               ],
               "customInputs": [],
@@ -12284,14 +10615,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "c3ea532b-1d49-464f-989b-5a98f8631a04",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12401,14 +10725,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "2b48d77e-8b7e-4ff8-a7c6-2185dac65499",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12518,14 +10835,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "0ab677d7-0f0f-4ba9-a533-80580e60a7b6",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12635,14 +10945,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "3c7b1aa2-59ca-452a-976a-6fbe1a5657e2",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12752,14 +11055,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "117eb273-b007-4a96-8aca-5f641e635a74",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12869,14 +11165,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "c68c8d32-1a5d-4fa0-93c2-628abb0915c0",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -12986,14 +11275,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "80996196-cf82-4e8e-9987-ee368c54fdc0",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13103,14 +11385,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "e9a4b9a5-ec8d-4021-b639-4fc79bff5b4b",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13220,14 +11495,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "d74fcf3f-12de-45b5-a0e2-64e6239df262",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13337,14 +11605,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "206ade58-0dc1-4cc2-9c6e-a51897d19c68",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13454,14 +11715,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "c2d868b8-261c-4bdb-b4f6-6cc2b2cb6b59",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13571,14 +11825,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "ecf351ef-2234-4e1d-a410-f355c1f3912a",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -13588,7 +11835,7 @@
               "clickableFlagType": "literal",
               "hiddenFlagType": "literal",
               "checkedStateType": "literal",
-              "disabledStateType": "expression",
+              "disabledStateType": "literal",
               "states": "",
               "localStyles": {
                 "objID": "d2cff694-5644-4f2c-8bc5-309ff30daf3d",
@@ -13618,8 +11865,7 @@
                   }
                 }
               },
-              "groupIndex": 0,
-              "disabledState": "!(String.substring(lokergo_pin_ulang, 5, 6) != \"\") || lokergo_pin_ulang != lokergo_pin_baru"
+              "groupIndex": 0
             }
           ],
           "customInputs": [],
@@ -13666,403 +11912,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "d5f0addf-27ad-416e-a7fb-c02c2aaa85fc",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "c40d5e79-44a7-4a9a-86fa-a89e27b65fc2",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "c0c1cd7f-e9f4-4f05-9c9e-3054a47dfa13",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "46a182b3-522c-4a02-90a4-aa82751e9c77",
-              "action": "changeScreen",
-              "screen": "LokerGoCreatePin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "f87954b9-68fa-4a94-ae07-62964f45e53a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "3656cfac-edb2-4a6d-9a67-9aa9a7ee9562",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"1\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "3c5ac56f-54da-4590-b588-f22ec03ae637",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "9afcb40c-2bfe-4e96-9e59-358e9b11867b",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"2\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "a72534ca-8dfa-4559-a416-6cff65c609cc",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "39b5a73f-43a3-4db1-a51f-fd733e3cc656",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"3\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "76c5184d-5e90-4684-a9d9-68934a3d115d",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "63534932-0625-4d49-97cf-45f6c0f4cb43",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"4\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "a76b2a47-778f-4411-9707-93357fe4776b",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "52c2bbcc-aded-4468-a554-b849155100e7",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"5\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "00eb0885-00d6-48b9-a3f7-9e68be4c4fbe",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 598,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "6ef4481e-a915-4abe-98ae-62e55266e43a",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"6\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "f30b3aec-86ca-4d7c-b51f-fca4fe5f0355",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 680,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "f93989eb-c17c-49b4-aab9-d957336d8565",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"7\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "109ff937-36a7-43b6-971a-1bd1295695de",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 762,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "557bb01a-40c8-4908-853f-24af43ec9ced",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"8\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "ccc96032-57f3-4d54-a48e-56ddcb52b039",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "810ba823-0f5c-4590-a9e0-f52e71f8516f",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"9\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "d7169846-6311-42c6-a910-dadc9b1de59d",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "eb6b9026-23db-46a7-975e-1c913e3922cc",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang + \"0\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "584ac231-92f6-4801-92f9-19843404252d",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "d2c576db-d152-425d-b648-1b8c8afe5cc3",
-              "variable": "lokergo_pin_ulang",
-              "value": "String.substring(lokergo_pin_ulang, 0, String.length(lokergo_pin_ulang) - 1)"
-            }
-          ]
-        },
-        {
-          "objID": "fa0d97b0-58ce-44ce-b685-159ad4cf92fd",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "7cb3f967-dfa3-4f4e-bbf3-18ca1caa564d",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "bbf3e0cf-cc94-4517-8cea-2ca3a1b4ee0e",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "23694ede-0a8f-46de-b2e3-d8589f387cd8",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "0c38d544-0964-4541-9906-f71340e9a457",
-          "type": "LVGLActionComponent",
-          "left": 560,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "aaba21dd-6443-4535-92b4-63f5e2a0f58e",
-              "action": "changeScreen",
-              "screen": "QRISPage",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "25080758-6bf1-491a-aa37-a78458692b6c",
-          "source": "ea99956b-33b6-4ca1-b8b7-3512f63fa55d",
-          "output": "CLICKED",
-          "target": "d5f0addf-27ad-416e-a7fb-c02c2aaa85fc",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "3ea219ca-1ca4-43e1-b64c-600ec650fc50",
-          "source": "d5f0addf-27ad-416e-a7fb-c02c2aaa85fc",
-          "output": "@seqout",
-          "target": "c0c1cd7f-e9f4-4f05-9c9e-3054a47dfa13",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "cd9b50ce-6834-4f24-8337-40c8ac4cd20a",
-          "source": "a811fc23-9218-4e92-99ca-c04bf9b8c2f2",
-          "output": "CLICKED",
-          "target": "f87954b9-68fa-4a94-ae07-62964f45e53a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "70b0d033-9d9d-481c-acb3-e096008ac915",
-          "source": "e0fe72f7-2d97-42ec-9bb6-d55119fa43bd",
-          "output": "CLICKED",
-          "target": "3c5ac56f-54da-4590-b588-f22ec03ae637",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "8b988962-70d7-4eeb-95bd-4b392b2657fd",
-          "source": "19c9443a-c2c6-4eb3-be2e-1d3d836b43ba",
-          "output": "CLICKED",
-          "target": "a72534ca-8dfa-4559-a416-6cff65c609cc",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "0c0dbca1-9508-4c6b-9368-0f5ff4ad608b",
-          "source": "511423ea-f9ab-4ae6-b1bc-a73456ab3836",
-          "output": "CLICKED",
-          "target": "76c5184d-5e90-4684-a9d9-68934a3d115d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "0f0899cb-915f-48c4-8706-31b3bfd5a8dc",
-          "source": "6bbcb9c6-6c5f-467d-8579-a6b059bcad60",
-          "output": "CLICKED",
-          "target": "a76b2a47-778f-4411-9707-93357fe4776b",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "442786cb-6148-4022-affd-3b76f55c0aa9",
-          "source": "40365b94-9c46-4b11-bdb1-60fdfad23a04",
-          "output": "CLICKED",
-          "target": "00eb0885-00d6-48b9-a3f7-9e68be4c4fbe",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "ce45741e-bc17-440f-941b-a29ee4a14b83",
-          "source": "013dc119-073d-4077-8bae-14b52e356ffb",
-          "output": "CLICKED",
-          "target": "f30b3aec-86ca-4d7c-b51f-fca4fe5f0355",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "0444a29c-4ac3-41cf-9994-45a4cea78936",
-          "source": "8cad44a9-4ea0-49bc-a660-fe8ed1abd671",
-          "output": "CLICKED",
-          "target": "109ff937-36a7-43b6-971a-1bd1295695de",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "1d6b8fbe-1cb8-4f49-af7a-7ebb60a8eb8b",
-          "source": "d6c5028f-43e0-4e6d-8e4c-8521d4062743",
-          "output": "CLICKED",
-          "target": "ccc96032-57f3-4d54-a48e-56ddcb52b039",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "3f493215-7875-431e-af77-b8aa25d90a67",
-          "source": "8f4378a9-4aae-4b40-a2df-7246fd3a780a",
-          "output": "CLICKED",
-          "target": "d7169846-6311-42c6-a910-dadc9b1de59d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "34d1e65f-66da-402a-8d5c-ec60532af24e",
-          "source": "6f244504-5756-48c1-b4fe-a02ba396472e",
-          "output": "CLICKED",
-          "target": "584ac231-92f6-4801-92f9-19843404252d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "31a70aa6-8197-492e-b504-4e382b4f67ab",
-          "source": "1a7eb716-ee60-48bd-a44f-62c70eb0a090",
-          "output": "CLICKED",
-          "target": "fa0d97b0-58ce-44ce-b685-159ad4cf92fd",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "de28b3b2-e030-4237-8d36-81c97767e002",
-          "source": "fa0d97b0-58ce-44ce-b685-159ad4cf92fd",
-          "output": "@seqout",
-          "target": "0c38d544-0964-4541-9906-f71340e9a457",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -14407,9 +12259,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "\"Barang dititipkan di \" + lokergo_loker",
-                  "textType": "expression",
-                  "previewValue": "Barang dititipkan di L01"
+                  "text": "Barang dititipkan di L01",
+                  "textType": "literal"
                 },
                 {
                   "objID": "f05a55f4-917b-4197-a51d-2aadbeca2c67",
@@ -14580,14 +12431,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "0d75ca1f-0fa2-4963-b556-d7c195652c0c",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -14671,79 +12515,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "3b53ad40-0286-4ce8-a933-dc74acae5f6d",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "f1a475e3-06b2-4cba-b89f-84ef59310f68",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "988860fb-62c0-4160-9c74-ea1d1ef78d19",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "dc44da4e-b6ad-4042-8dfa-6609120782f2",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "ea781c60-a7f2-4e98-a6e0-a23d5c9e654f",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "b0422fee-f2e0-4836-9f2c-2c4f1e880efb",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "88820e88-1d37-468e-9c91-c22e31e68d6b",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "3fe55238-0c36-424d-a682-8db54a2382e1",
-          "source": "b45dc097-2cbb-4fc3-be34-f1d56b173b33",
-          "output": "CLICKED",
-          "target": "3b53ad40-0286-4ce8-a933-dc74acae5f6d",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "8a3f6cf3-a2c2-4283-aeb0-61f59744c66c",
-          "source": "3b53ad40-0286-4ce8-a933-dc74acae5f6d",
-          "output": "@seqout",
-          "target": "b0422fee-f2e0-4836-9f2c-2c4f1e880efb",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -14838,14 +12612,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "643677ca-1fcb-4c44-a124-675a20e36751",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -15215,14 +12982,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "5932d6a7-0930-4b08-956a-a75e8d1f2223",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -15383,14 +13143,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "cf4bb00a-5c95-4ff3-b531-3cfd0083c979",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -15818,14 +13571,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "eaa98e01-7678-41e1-938b-fefc0133dc9b",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -15909,211 +13655,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "93e561cd-da56-4fab-8fb2-a820852a0603",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "89fb1f7b-555b-4c04-aa61-a548998f542c",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "6cf4da54-8596-453b-bfa1-ad8f31faed44",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "28ee5832-32e1-4ebd-b116-18b00a2d43dc",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            },
-            {
-              "objID": "3b0837ed-ef77-4bbf-854a-39521ada107b",
-              "variable": "lokergo_loker",
-              "value": "\"L01\""
-            }
-          ]
-        },
-        {
-          "objID": "061bfffd-780f-4f38-8733-4a2a1c9963c3",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "2323e409-1372-44b1-b2c4-5e18ba25661c",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "04e8b449-f48d-4362-9231-308d3e26f0b3",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "20511b41-1305-4252-9d51-5ae71c9ee384",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            },
-            {
-              "objID": "a81d5099-a09c-4745-bbc1-d47cb3665eb5",
-              "variable": "lokergo_loker",
-              "value": "\"L02\""
-            }
-          ]
-        },
-        {
-          "objID": "0a2eb8af-a33e-47c8-b5f3-0a5f2b8dede3",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "9a87a467-d143-4dc0-b59c-636d4a1185fe",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "78a9a44c-e702-427e-a9a6-2b4e882cd4a8",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "0929cfc1-5c40-450d-ba6c-528a4f996424",
-              "variable": "lokergo_asal_bantuan",
-              "value": "\"LokerGoPickupLocker\""
-            }
-          ]
-        },
-        {
-          "objID": "b9929fbb-f3a5-4e1b-a563-34e7376e6420",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "451cd43b-dbf6-4ef4-9f91-808885213d3d",
-              "action": "changeScreen",
-              "screen": "LokerGoForgotPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "967adb6a-a0f1-4eae-a542-90a2e936b615",
-          "source": "72ebefa3-408b-472c-9e5f-23bd738c846e",
-          "output": "CLICKED",
-          "target": "93e561cd-da56-4fab-8fb2-a820852a0603",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "19cc6775-fdec-463d-8ef1-216d4b5b4cf4",
-          "source": "c34a04ff-fbc5-4ed0-ac8f-e967b5df634f",
-          "output": "CLICKED",
-          "target": "6cf4da54-8596-453b-bfa1-ad8f31faed44",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "f0e3c9e3-23f2-48ed-84ce-0968bde9de3c",
-          "source": "6cf4da54-8596-453b-bfa1-ad8f31faed44",
-          "output": "@seqout",
-          "target": "061bfffd-780f-4f38-8733-4a2a1c9963c3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "80ddfbdf-809d-48f2-af6c-9ca599c1633f",
-          "source": "b930ce15-9f8b-47cc-99bb-e52a06670cd8",
-          "output": "CLICKED",
-          "target": "04e8b449-f48d-4362-9231-308d3e26f0b3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "633b3110-adba-4938-b6e5-26ff296f1cb6",
-          "source": "04e8b449-f48d-4362-9231-308d3e26f0b3",
-          "output": "@seqout",
-          "target": "0a2eb8af-a33e-47c8-b5f3-0a5f2b8dede3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "def017cd-df81-4054-9b4d-1e4d004c0126",
-          "source": "d9200690-1b07-4753-a3a0-a53acbafe09e",
-          "output": "CLICKED",
-          "target": "78a9a44c-e702-427e-a9a6-2b4e882cd4a8",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "da47dc5e-d392-4929-b2b9-d124f9abae50",
-          "source": "78a9a44c-e702-427e-a9a6-2b4e882cd4a8",
-          "output": "@seqout",
-          "target": "b9929fbb-f3a5-4e1b-a563-34e7376e6420",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -16208,14 +13752,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "741d39ca-d5c7-4ea1-953b-c8728a8b5483",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -16460,9 +13997,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "lokergo_loker + \"  •  PIN pengambilan 6 digit\"",
-              "textType": "expression",
-              "previewValue": "L01  •  PIN pengambilan 6 digit"
+              "text": "L01  •  PIN pengambilan 6 digit",
+              "textType": "literal"
             },
             {
               "objID": "bcc4574a-b378-4b16-91b8-b7b9e83a9b68",
@@ -16522,9 +14058,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "(String.substring(lokergo_pin_ambil, 0, 1) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ambil, 1, 2) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ambil, 2, 3) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ambil, 3, 4) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ambil, 4, 5) != \"\" ? \"•\" : \"_\") + \"  \" + (String.substring(lokergo_pin_ambil, 5, 6) != \"\" ? \"•\" : \"_\")",
-                  "textType": "expression",
-                  "previewValue": "•  •  •  •  •  •"
+                  "text": "•  •  •  •  •  •",
+                  "textType": "literal"
                 }
               ],
               "customInputs": [],
@@ -16643,14 +14178,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "8511aea8-3cc5-4f48-8abe-cbb7adae95bf",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -16760,14 +14288,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "00cfd355-641e-4e64-9bd1-cdbb932c2e77",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -16877,14 +14398,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "641ae278-8866-4770-b234-89868badd568",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -16994,14 +14508,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "46a20cbe-6706-4e41-8182-d165fef1a3aa",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17111,14 +14618,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "250be07a-3ced-4819-b118-b5ab80e187f3",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17228,14 +14728,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "780fa36c-5e72-4c9c-9b8a-d94a9a9f41c0",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17345,14 +14838,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "73d12931-e901-4f70-9912-6513740bdc51",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17462,14 +14948,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "9c01ecc2-3c79-450a-80bc-b3548214cb16",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17579,14 +15058,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "8c6f7ff7-ad59-4774-b649-4b192b50e21c",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17696,14 +15168,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "5cd23060-1d72-4e9b-9d00-c7cc4f90edac",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -17813,14 +15278,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "9cb45d75-bf09-499f-bcbe-5c25f956b565",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -18038,14 +15496,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "ab6a9874-43e6-40f1-9597-cc401e608485",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -18129,398 +15580,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "04343b3d-d5d6-40a9-9980-491552081577",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "6ecd72cc-cd0f-4a8c-a6e3-9163ae57568c",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "95456954-2781-45a5-a145-43ce0dfef6e7",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "0a9f1eff-d540-41df-a90f-5b31f60a362d",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupLocker",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "1cdac02b-977d-475b-bce6-b4e07a2b33ff",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "c294610e-e408-40ce-b2c7-7abcc010c87a",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"1\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "16c73af8-25ed-4a70-814a-4dbf22f426c3",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "ddbb5be4-563e-41b8-85d4-ceb80c4b0537",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"2\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "3a1532e4-41a0-4bf7-b05e-8ea1db9eee82",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "977e27b7-317c-4bf4-b777-089f1d421517",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"3\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "3a4e2e6a-94b9-4883-aeef-1a22c6c5b5d4",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 434,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "e139f197-3c30-48a8-9429-8bf0f00565e1",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"4\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "6a6ed02a-2617-4573-9875-67e7d1f6165c",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 516,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "f2320051-9a3d-4c95-bab8-d01b84d2b30b",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"5\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "99acf1c0-ecc2-4cd4-b08d-662d3da9f54a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 598,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "53cf49d7-42a4-4b5f-b7e0-7ac6fde1a261",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"6\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "3f35670c-12ec-4c6d-838a-400ca1af8b1a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 680,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "27292b94-bb8e-400d-a6d7-cacf6e31aa15",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"7\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "5d9f7086-c704-49ef-899e-e11c2fc41e2a",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 762,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "655b2c98-8f0b-4d55-bce1-2b73f92c1f09",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"8\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "e0b4231f-c591-40a7-a85d-bde8275329f9",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "870cae2b-57a8-48a8-8c34-5cd4f46e17b2",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"9\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "30c0a5e0-9ae3-42ae-a23e-c8d9c0c3b803",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "3d1681ec-a756-4ea8-bbf5-302b0d923571",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil + \"0\", 0, 6)"
-            }
-          ]
-        },
-        {
-          "objID": "c00d0a48-93ba-47c6-b07e-5b57ab8ab7e3",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "776ee436-ced5-49de-aba1-818b9f16d3cd",
-              "variable": "lokergo_pin_ambil",
-              "value": "String.substring(lokergo_pin_ambil, 0, String.length(lokergo_pin_ambil) - 1)"
-            }
-          ]
-        },
-        {
-          "objID": "3cce0ce6-ce98-43c9-acd2-648e6118f025",
-          "type": "SetVariableActionComponent",
-          "left": 560,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "28df50f6-649e-420f-ac1e-e8e03bf82e12",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            },
-            {
-              "objID": "7ee76521-cbc2-4298-a76c-90664f00113b",
-              "variable": "lokergo_asal_bantuan",
-              "value": "\"LokerGoPickupPin\""
-            }
-          ]
-        },
-        {
-          "objID": "9123d792-404e-4e3c-8e16-a503debcd0ec",
-          "type": "LVGLActionComponent",
-          "left": 560,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "9ecfa345-e13a-4489-9166-e1e5e0a791cd",
-              "action": "changeScreen",
-              "screen": "LokerGoForgotPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "d3bb3327-f740-4295-bb12-79c3839e4de2",
-          "source": "f2070ac7-8b3b-42b2-ae32-5ff848c537db",
-          "output": "CLICKED",
-          "target": "04343b3d-d5d6-40a9-9980-491552081577",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "5ce76f4f-c50a-4049-a9ff-87a3a2f50e24",
-          "source": "04343b3d-d5d6-40a9-9980-491552081577",
-          "output": "@seqout",
-          "target": "95456954-2781-45a5-a145-43ce0dfef6e7",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "56170b64-8b02-445e-9883-910ac847cee6",
-          "source": "a2682597-999c-4e27-91f4-02f6efe02821",
-          "output": "CLICKED",
-          "target": "1cdac02b-977d-475b-bce6-b4e07a2b33ff",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "2a52c69e-e5fb-4693-9ddf-06a5cde09cd6",
-          "source": "d67c5589-73b5-4c3e-bc4d-e98f9131c0c6",
-          "output": "CLICKED",
-          "target": "16c73af8-25ed-4a70-814a-4dbf22f426c3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "3a88fad5-697f-42ae-b702-96dc56d5a8e2",
-          "source": "50f21705-3fde-4fa4-84ef-6088558eda20",
-          "output": "CLICKED",
-          "target": "3a1532e4-41a0-4bf7-b05e-8ea1db9eee82",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "b22febd8-4656-46df-a07f-585ade105431",
-          "source": "38599cdf-e648-438e-a926-1c70520fc36d",
-          "output": "CLICKED",
-          "target": "3a4e2e6a-94b9-4883-aeef-1a22c6c5b5d4",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "24d47cf9-667c-410a-9d08-ae34792b0d71",
-          "source": "716276e3-a0a2-455c-a768-102419038ad3",
-          "output": "CLICKED",
-          "target": "6a6ed02a-2617-4573-9875-67e7d1f6165c",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "f80949c3-4c93-4fac-8cd5-73eca6790f61",
-          "source": "249c2957-8a67-4b47-9fef-e2ccc47eae30",
-          "output": "CLICKED",
-          "target": "99acf1c0-ecc2-4cd4-b08d-662d3da9f54a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "a3c2d923-fba4-4dbb-a00d-915c89a754c8",
-          "source": "4856f4d7-1664-4896-af45-83935914a556",
-          "output": "CLICKED",
-          "target": "3f35670c-12ec-4c6d-838a-400ca1af8b1a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "c6ef1ad7-4f7e-4d9c-b6a7-1afb0574d32d",
-          "source": "351b837f-4a4d-425c-8d51-6eb03973b94c",
-          "output": "CLICKED",
-          "target": "5d9f7086-c704-49ef-899e-e11c2fc41e2a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "8867b19e-e52b-42a2-8b3f-e9c21feb5332",
-          "source": "42c53383-7f2e-432e-91a7-fd5e2e32251d",
-          "output": "CLICKED",
-          "target": "e0b4231f-c591-40a7-a85d-bde8275329f9",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "abd03680-bd9f-4d9b-8134-a62f1ffe2b5c",
-          "source": "c6c97216-0cab-46de-88ee-633a6bfe2789",
-          "output": "CLICKED",
-          "target": "30c0a5e0-9ae3-42ae-a23e-c8d9c0c3b803",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "7c059024-c623-469d-a5b9-eaffa927f8a9",
-          "source": "bc2d8b69-9d55-4ec3-9acd-591c9ce2bcd3",
-          "output": "CLICKED",
-          "target": "c00d0a48-93ba-47c6-b07e-5b57ab8ab7e3",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "013f1b62-6354-4817-8a16-04a9ee198e9c",
-          "source": "efb82085-b55f-4e5f-81dc-bdf7c1d1e0e9",
-          "output": "CLICKED",
-          "target": "3cce0ce6-ce98-43c9-acd2-648e6118f025",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "6d98090f-e227-4eb7-918a-4375c0fd9bc7",
-          "source": "3cce0ce6-ce98-43c9-acd2-648e6118f025",
-          "output": "@seqout",
-          "target": "9123d792-404e-4e3c-8e16-a503debcd0ec",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -18698,9 +15760,8 @@
               "groupIndex": 0,
               "longMode": "WRAP",
               "recolor": false,
-              "text": "\"Ambil barang di \" + lokergo_loker",
-              "textType": "expression",
-              "previewValue": "Ambil barang di L01"
+              "text": "Ambil barang di L01",
+              "textType": "literal"
             },
             {
               "objID": "f1205ba9-c8fd-4dca-9a49-038d28fb8bed",
@@ -19252,9 +16313,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "\"Akhiri penitipan \" + lokergo_loker + \"?\"",
-                  "textType": "expression",
-                  "previewValue": "Akhiri penitipan L01?"
+                  "text": "Akhiri penitipan L01?",
+                  "textType": "literal"
                 },
                 {
                   "objID": "614f2b32-1d46-4b3c-aca8-5197bd078235",
@@ -19962,9 +17022,8 @@
                   "groupIndex": 0,
                   "longMode": "WRAP",
                   "recolor": false,
-                  "text": "\"Penitipan \" + lokergo_loker + \" diakhiri\"",
-                  "textType": "expression",
-                  "previewValue": "Penitipan L01 diakhiri"
+                  "text": "Penitipan L01 diakhiri",
+                  "textType": "literal"
                 },
                 {
                   "objID": "992c71e1-01ab-4a5c-9ddf-57963a1a0d6d",
@@ -20135,14 +17194,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "3d837ae1-d755-478c-992d-45825e289bfd",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -20226,79 +17278,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "60dcbfd0-e889-479a-8af5-5c3a4c11c0dd",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "af141642-ed4a-49d3-be06-8a5583711f8a",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "e9fd31eb-fe57-45fa-93e7-2a1b8d724c70",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "bd86e465-90a1-43a2-b97a-6f4d12f4fbd9",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "e7700426-0b19-4001-9614-8bcc0ebd2cff",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "4e8884e2-d9ef-4648-87c6-6ff3874c14c0",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "1b5d78a8-7daa-4886-9b81-d2b59068fe19",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "e9c70565-7f8e-4c5c-bb63-ab8fdd84d40a",
-          "source": "5a19cafb-9d85-4239-a947-c3e1bf191fa9",
-          "output": "CLICKED",
-          "target": "60dcbfd0-e889-479a-8af5-5c3a4c11c0dd",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "f6ad04c9-c7ea-4244-b3cc-47991baf0499",
-          "source": "60dcbfd0-e889-479a-8af5-5c3a4c11c0dd",
-          "output": "@seqout",
-          "target": "4e8884e2-d9ef-4648-87c6-6ff3874c14c0",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -20393,14 +17375,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "54eb0e7a-4015-41dd-be3e-064d77f0cf47",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -20957,170 +17932,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "type": "SwitchActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "tests": [
-            {
-              "objID": "3165589c-ee89-453f-aa8c-18446de3b161",
-              "condition": "lokergo_asal_bantuan == \"LokerGoQrisExpired\"",
-              "outputName": "LokerGoQrisExpired",
-              "outputValue": "null"
-            },
-            {
-              "objID": "6ef64a57-a9bc-4781-9a19-f6b6fb014305",
-              "condition": "lokergo_asal_bantuan == \"LokerGoPickupPin\"",
-              "outputName": "LokerGoPickupPin",
-              "outputValue": "null"
-            },
-            {
-              "objID": "e41737fd-cbe4-481e-ad63-f7fd99588655",
-              "condition": "lokergo_asal_bantuan == \"LokerGoPickupLocker\"",
-              "outputName": "LokerGoPickupLocker",
-              "outputValue": "null"
-            },
-            {
-              "objID": "3bae41bc-1c6d-4d79-845b-cf07286e0f7a",
-              "condition": "true",
-              "outputName": "Beranda",
-              "outputValue": "null"
-            }
-          ]
-        },
-        {
-          "objID": "c7b4781a-ec89-4a6a-98c1-44aeea828920",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "3850689f-4d55-4585-bfd2-155ecba23032",
-              "action": "changeScreen",
-              "screen": "LokerGoQrisExpired",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "66916bd0-3a4a-4e63-b7bc-2bb2ca76f298",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "4359bf15-96e0-4bc3-a104-5b6b3a57e24b",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "23941b50-a8ae-4555-98fd-4abc2d74e77a",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "7a984c82-0186-47cb-b8ed-963e417ae2bb",
-              "action": "changeScreen",
-              "screen": "LokerGoPickupLocker",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "f9b7fa1a-092c-470d-9bf6-2352e32055c4",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 352,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "f5880448-35bd-4988-b271-cfb709855134",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "50f906a2-f691-4e19-9bfb-03ad96d8f4ff",
-          "source": "76c56ab0-00f4-49f0-85b9-b9f874c8edb8",
-          "output": "CLICKED",
-          "target": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "75e12972-86a0-43a6-97de-6713c1ac210e",
-          "source": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "output": "LokerGoQrisExpired",
-          "target": "c7b4781a-ec89-4a6a-98c1-44aeea828920",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "28986e1b-ef0d-43fa-a9ea-af81607381ba",
-          "source": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "output": "LokerGoPickupPin",
-          "target": "66916bd0-3a4a-4e63-b7bc-2bb2ca76f298",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "31c4ae73-69d4-48c8-913f-0efbeeebb2ba",
-          "source": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "output": "LokerGoPickupLocker",
-          "target": "23941b50-a8ae-4555-98fd-4abc2d74e77a",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "87b12304-e731-419e-915f-16a835ed12b0",
-          "source": "c7b52297-57e9-45a6-9023-2191c1ed31b5",
-          "output": "Beranda",
-          "target": "f9b7fa1a-092c-470d-9bf6-2352e32055c4",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
@@ -21530,14 +18344,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "1199c96d-9eef-4b79-a625-cc7eadea30bf",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -21647,14 +18454,7 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [
-                {
-                  "objID": "056b39f9-f8c0-4280-a2e7-5ff9e5fcfe7a",
-                  "eventName": "CLICKED",
-                  "handlerType": "flow",
-                  "userData": 0
-                }
-              ],
+              "eventHandlers": [],
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -21738,133 +18538,9 @@
             }
           },
           "groupIndex": 0
-        },
-        {
-          "objID": "518a9070-8d9e-4e4b-af0b-cd8890b37166",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 24,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "76690f1f-f705-4a1d-86dd-a0597c606e45",
-              "variable": "lokergo_hp",
-              "value": "\"\""
-            },
-            {
-              "objID": "1e30406c-32ad-4eae-91f5-c5ea5aff2045",
-              "variable": "lokergo_pin_baru",
-              "value": "\"\""
-            },
-            {
-              "objID": "a7810327-4d63-4064-a639-63811696d92f",
-              "variable": "lokergo_pin_ulang",
-              "value": "\"\""
-            },
-            {
-              "objID": "01c8f0a7-7211-4ce6-9c4c-085e364b5f92",
-              "variable": "lokergo_pin_ambil",
-              "value": "\"\""
-            }
-          ]
-        },
-        {
-          "objID": "9578bb74-4137-4872-956f-92993fb55b45",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 106,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "6b645d93-f309-4d2c-bb78-c346bbb63a9b",
-              "action": "changeScreen",
-              "screen": "Beranda",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
-        },
-        {
-          "objID": "cc802c21-4601-4f3d-95d4-63bc5292ccd5",
-          "type": "SetVariableActionComponent",
-          "left": 320,
-          "top": 188,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "entries": [
-            {
-              "objID": "b10b026a-b50f-42d1-a881-6f1d9b3abfc2",
-              "variable": "lokergo_asal_bantuan",
-              "value": "\"LokerGoQrisExpired\""
-            }
-          ]
-        },
-        {
-          "objID": "78426eab-de7f-43ed-834d-c608c9716028",
-          "type": "LVGLActionComponent",
-          "left": 320,
-          "top": 270,
-          "width": 222,
-          "height": 60,
-          "customInputs": [],
-          "customOutputs": [],
-          "actions": [
-            {
-              "objID": "647bf407-65c2-4424-96c8-7f98efa9d2b0",
-              "action": "changeScreen",
-              "screen": "LokerGoForgotPin",
-              "fadeMode": "NONE",
-              "speed": 0,
-              "delay": 0,
-              "useStack": false
-            }
-          ]
         }
       ],
-      "connectionLines": [
-        {
-          "objID": "6e4ad9df-b325-49e9-bef8-d021a1f79631",
-          "source": "825dd290-2501-494a-ae9e-2bb5853be3cc",
-          "output": "CLICKED",
-          "target": "518a9070-8d9e-4e4b-af0b-cd8890b37166",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "b7249152-0fcf-4177-9080-265e9298731f",
-          "source": "518a9070-8d9e-4e4b-af0b-cd8890b37166",
-          "output": "@seqout",
-          "target": "9578bb74-4137-4872-956f-92993fb55b45",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "1d69481d-4ad4-433d-aac4-165d2a56a7ac",
-          "source": "5d4dfeea-9822-4270-a925-95042855aa5e",
-          "output": "CLICKED",
-          "target": "cc802c21-4601-4f3d-95d4-63bc5292ccd5",
-          "input": "@seqin",
-          "disabled": false
-        },
-        {
-          "objID": "5c7dcd35-09c9-4b8a-99b5-f627ab39d7c7",
-          "source": "cc802c21-4601-4f3d-95d4-63bc5292ccd5",
-          "output": "@seqout",
-          "target": "78426eab-de7f-43ed-834d-c608c9716028",
-          "input": "@seqin",
-          "disabled": false
-        }
-      ],
+      "connectionLines": [],
       "localVariables": [],
       "componentGroups": [],
       "userProperties": []
