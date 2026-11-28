@@ -1,13 +1,24 @@
 #include <Arduino.h>
 #include <lvgl.h>
-#include <cstring>
 
+#include "lokergo/FlowDebugLogger.h"
+#include "lokergo/NetworkTime.h"
 #include "lovyanGfxSetup.h"
 #include "ui/actions.h"
-#include "ui/eez-flow.h"
 #include "ui/screens.h"
 #include "ui/ui.h"
-#include "ui/vars.h"
+
+// Set to false to disable EEZ Flow debug logs.
+static constexpr bool ENABLE_FLOW_DEBUG_LOG = true;
+
+static constexpr NetworkTime::Config NETWORK_CONFIG{
+    "WIFI LT 2",
+    "wifilt02",
+    "WIB-7",
+    "0.id.pool.ntp.org",
+    "1.id.pool.ntp.org",
+};
+static NetworkTime networkTime(NETWORK_CONFIG);
 
 #define TFT_HOR_RES SCREEN_WIDTH
 #define TFT_VER_RES SCREEN_HEIGHT
@@ -25,113 +36,6 @@ extern "C" {
 lv_event_t g_eez_event;
 bool g_eez_event_is_available = false;
 }
-
-namespace {
-
-struct FlowInputs {
-  eez::Value locker;
-  eez::Value phone;
-  eez::Value newPin;
-  eez::Value confirmedPin;
-  eez::Value pickupPin;
-};
-
-FlowInputs lastInputs;
-
-const char *text(const eez::Value &value) {
-  const char *result = value.getString();
-  return result ? result : "";
-}
-
-size_t digits(const eez::Value &value) {
-  return std::strlen(text(value));
-}
-
-const char *pinMatch(const FlowInputs &inputs) {
-  if (digits(inputs.newPin) != 6 || digits(inputs.confirmedPin) != 6) {
-    return "belum_lengkap";
-  }
-  return std::strcmp(text(inputs.newPin), text(inputs.confirmedPin)) == 0
-             ? "cocok"
-             : "tidak_cocok";
-}
-
-bool logInputChange(const char *name, const eez::Value &current,
-                    const eez::Value &previous, bool isPin = false) {
-  if (std::strcmp(text(current), text(previous)) == 0) {
-    return false;
-  }
-
-  if (isPin) {
-    const int count = static_cast<int>(digits(current));
-    Serial.printf("[FLOW] %s=\"%.*s\" digit=%d\n", name, count, "******", count);
-  } else {
-    Serial.printf("[FLOW] %s=\"%s\"\n", name, text(current));
-  }
-  return true;
-}
-
-void logFlowChanges() {
-  using eez::flow::getGlobalVariable;
-  const FlowInputs current{
-      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER),
-      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP),
-      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_BARU),
-      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG),
-      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_AMBIL),
-  };
-
-  logInputChange("loker", current.locker, lastInputs.locker);
-  logInputChange("hp", current.phone, lastInputs.phone);
-  const bool newPinChanged =
-      logInputChange("pin_baru", current.newPin, lastInputs.newPin, true);
-  const bool confirmationChanged = logInputChange(
-      "pin_ulang", current.confirmedPin, lastInputs.confirmedPin, true);
-  logInputChange("pin_ambil", current.pickupPin, lastInputs.pickupPin, true);
-  if ((newPinChanged || confirmationChanged) &&
-      lv_scr_act() == objects.loker_go_confirm_pin) {
-    Serial.printf("[FLOW] validasi_pin=%s\n", pinMatch(current));
-  }
-  lastInputs = current;
-}
-
-void logScreenLoaded(int screenId) {
-  const char *name = eez::flow::getLvglObjectNameFromIndexHook(screenId - 1);
-  const eez::Value locker =
-      eez::flow::getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER);
-  Serial.printf("[FLOW] page=%s id=%d loker=\"%s\"\n",
-                name ? name : "unknown", screenId, text(locker));
-
-  if (screenId == SCREEN_ID_QRIS_PAGE) {
-    // The confirm flow clears its inputs before changing to the QRIS screen.
-    Serial.printf("[FLOW] qris_input loker=\"%s\" hp=\"%s\" pin_digit=%u "
-                  "validasi_pin=%s\n",
-                  text(locker), text(lastInputs.phone),
-                  static_cast<unsigned>(digits(lastInputs.newPin)),
-                  pinMatch(lastInputs));
-  }
-}
-
-void registerFlowScreenLogs() {
-  for (int id = _SCREEN_ID_FIRST; id <= _SCREEN_ID_LAST; ++id) {
-    lv_obj_t *screen = eez::flow::getLvglObjectFromIndexHook(id - 1);
-    if (!screen) {
-      continue;
-    }
-    lv_obj_add_event_cb(
-        screen,
-        [](lv_event_t *event) {
-          logScreenLoaded(static_cast<int>(
-              reinterpret_cast<intptr_t>(lv_event_get_user_data(event))));
-        },
-        LV_EVENT_SCREEN_LOADED, reinterpret_cast<void *>(static_cast<intptr_t>(id)));
-    if (screen == lv_scr_act()) {
-      logScreenLoaded(id);
-    }
-  }
-}
-
-} // namespace
 
 #if LV_USE_LOG != 0
 void my_print(lv_log_level_t level, const char *buf) {
@@ -225,11 +129,13 @@ void setup() {
   lv_obj_align( label, LV_ALIGN_CENTER, 0, 0 );
 #endif
   ui_init();
-  registerFlowScreenLogs();
-  logFlowChanges();
+  if constexpr (ENABLE_FLOW_DEBUG_LOG) {
+    FlowDebugLogger::begin();
+  }
 
   Serial.printf("Display: %d x %d\n", tft.width(), tft.height());
   lv_scr_load_anim(objects.main, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 300, 0, false);
+  networkTime.begin();
 }
 
 void loop() {
@@ -243,5 +149,8 @@ void loop() {
 
   lv_timer_handler();
   ui_tick();
-  logFlowChanges();
+  if constexpr (ENABLE_FLOW_DEBUG_LOG) {
+    FlowDebugLogger::tick();
+  }
+  networkTime.tick();
 }

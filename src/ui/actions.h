@@ -7,9 +7,6 @@
 extern "C" {
 #endif
 
-extern void action_on_product_selected_cancel(lv_event_t * e);
-extern void action_on_product_selected_confirm(lv_event_t * e);
-
 #ifdef __cplusplus
 }
 #endif

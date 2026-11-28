@@ -11,36 +11,30 @@ extern "C" {
 
 enum ScreensEnum {
     _SCREEN_ID_FIRST = 1,
-    SCREEN_ID_PRODUCT_PAGE = 1,
-    SCREEN_ID_HOME_PAGE = 2,
-    SCREEN_ID_QRIS_PAGE = 3,
-    SCREEN_ID_PAYMENT_SUCCESS_PAGE = 4,
-    SCREEN_ID_DEVICE_SETUP_PAGE = 5,
-    SCREEN_ID_MAIN = 6,
-    SCREEN_ID_PAYMENT_FAILED_PAGE = 7,
-    SCREEN_ID_ROOM_SELECTION_PAGE = 8,
-    SCREEN_ID_BERANDA = 9,
-    SCREEN_ID_PENDING_PAGE = 10,
-    SCREEN_ID_LOKER_GO_PHONE = 11,
-    SCREEN_ID_LOKER_GO_CREATE_PIN = 12,
-    SCREEN_ID_LOKER_GO_CONFIRM_PIN = 13,
-    SCREEN_ID_LOKER_GO_DEPOSIT_DONE = 14,
-    SCREEN_ID_LOKER_GO_PICKUP_LOCKER = 15,
-    SCREEN_ID_LOKER_GO_PICKUP_PIN = 16,
-    SCREEN_ID_LOKER_GO_PICKUP_DOOR = 17,
-    SCREEN_ID_LOKER_GO_END_RENTAL = 18,
-    SCREEN_ID_LOKER_GO_PICKUP_DONE = 19,
-    SCREEN_ID_LOKER_GO_FORGOT_PIN = 20,
-    SCREEN_ID_LOKER_GO_QRIS_EXPIRED = 21,
-    _SCREEN_ID_LAST = 21
+    SCREEN_ID_QRIS_PAGE = 1,
+    SCREEN_ID_PAYMENT_SUCCESS_PAGE = 2,
+    SCREEN_ID_MAIN = 3,
+    SCREEN_ID_PAYMENT_FAILED_PAGE = 4,
+    SCREEN_ID_ROOM_SELECTION_PAGE = 5,
+    SCREEN_ID_BERANDA = 6,
+    SCREEN_ID_PENDING_PAGE = 7,
+    SCREEN_ID_LOKER_GO_PHONE = 8,
+    SCREEN_ID_LOKER_GO_CREATE_PIN = 9,
+    SCREEN_ID_LOKER_GO_CONFIRM_PIN = 10,
+    SCREEN_ID_LOKER_GO_DEPOSIT_DONE = 11,
+    SCREEN_ID_LOKER_GO_PICKUP_LOCKER = 12,
+    SCREEN_ID_LOKER_GO_PICKUP_PIN = 13,
+    SCREEN_ID_LOKER_GO_PICKUP_DOOR = 14,
+    SCREEN_ID_LOKER_GO_END_RENTAL = 15,
+    SCREEN_ID_LOKER_GO_PICKUP_DONE = 16,
+    SCREEN_ID_LOKER_GO_FORGOT_PIN = 17,
+    SCREEN_ID_LOKER_GO_QRIS_EXPIRED = 18,
+    _SCREEN_ID_LAST = 18
 };
 
 typedef struct _objects_t {
-    lv_obj_t *product_page;
-    lv_obj_t *home_page;
     lv_obj_t *qris_page;
     lv_obj_t *payment_success_page;
-    lv_obj_t *device_setup_page;
     lv_obj_t *main;
     lv_obj_t *payment_failed_page;
     lv_obj_t *room_selection_page;
@@ -57,18 +51,13 @@ typedef struct _objects_t {
     lv_obj_t *loker_go_pickup_done;
     lv_obj_t *loker_go_forgot_pin;
     lv_obj_t *loker_go_qris_expired;
-    lv_obj_t *product_list_container;
     lv_obj_t *obj0;
     lv_obj_t *obj1;
     lv_obj_t *obj2;
-    lv_obj_t *product_detail_panel;
     lv_obj_t *obj3;
     lv_obj_t *obj4;
     lv_obj_t *obj5;
     lv_obj_t *obj6;
-    lv_obj_t *product_selected_name;
-    lv_obj_t *product_selected_price;
-    lv_obj_t *product_loading;
     lv_obj_t *obj7;
     lv_obj_t *obj8;
     lv_obj_t *obj9;
@@ -348,40 +337,15 @@ typedef struct _objects_t {
     lv_obj_t *obj283;
     lv_obj_t *obj284;
     lv_obj_t *obj285;
-    lv_obj_t *obj286;
-    lv_obj_t *obj287;
-    lv_obj_t *obj288;
-    lv_obj_t *obj289;
-    lv_obj_t *obj290;
-    lv_obj_t *obj291;
-    lv_obj_t *obj292;
-    lv_obj_t *obj293;
-    lv_obj_t *obj294;
-    lv_obj_t *obj295;
-    lv_obj_t *obj296;
-    lv_obj_t *obj297;
-    lv_obj_t *obj298;
-    lv_obj_t *obj299;
-    lv_obj_t *obj300;
-    lv_obj_t *obj301;
 } objects_t;
 
 extern objects_t objects;
-
-void create_screen_product_page();
-void tick_screen_product_page();
-
-void create_screen_home_page();
-void tick_screen_home_page();
 
 void create_screen_qris_page();
 void tick_screen_qris_page();
 
 void create_screen_payment_success_page();
 void tick_screen_payment_success_page();
-
-void create_screen_device_setup_page();
-void tick_screen_device_setup_page();
 
 void create_screen_main();
 void tick_screen_main();
