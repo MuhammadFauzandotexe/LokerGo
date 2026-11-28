@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-extern const uint8_t assets[37092];
+extern const uint8_t assets[37212];
 
 void ui_init();
 void ui_tick();

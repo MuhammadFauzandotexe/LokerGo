@@ -1,13 +1,13 @@
 #include <Arduino.h>
 #include <lvgl.h>
+#include <cstring>
 
 #include "lovyanGfxSetup.h"
 #include "ui/actions.h"
+#include "ui/eez-flow.h"
 #include "ui/screens.h"
 #include "ui/ui.h"
-
-#include "manager/product/Product.h"
-#include "manager/product/ProductListManager.h"
+#include "ui/vars.h"
 
 #define TFT_HOR_RES SCREEN_WIDTH
 #define TFT_VER_RES SCREEN_HEIGHT
@@ -21,63 +21,117 @@ static lv_disp_drv_t disp_drv;
 static lv_indev_drv_t indev_drv;
 
 LGFX tft;
-// Produc
-ProductListManager *productListManager = nullptr;
-Product products[] = {
-    // =========================
-    // COLOR NEGATIVE FILM
-    // =========================
-    {"ABaaaaaaaaaaaaaaaaA", "ISO 200 • 36 EXP", 165000},
-    {"Kodak Gold", "ISO 200 • 36 EXP", 165000},
-    {"A B C", "ISO 200 • 36 EXP", 165000},
-    {"Kodak Gold 200", "ISO 200 • 36 EXP", 165000},
-    {"Kodak Gold 200", "ISO 200 • 24 EXP", 125000},
-    {"Kodak Ultramax 400", "ISO 400 • 36 EXP", 175000},
-    {"Kodak Ultramax 400", "ISO 400 • 24 EXP", 135000},
-    {"Kodak ColorPlus 200", "ISO 200 • 36 EXP", 145000},
-
-    // =========================
-    // FUJIFILM
-    // =========================
-    {"Fujifilm Superia X-TRA 400", "ISO 400 • 36 EXP", 145000},
-    {"Fujifilm 200", "ISO 200 • 36 EXP", 155000},
-    {"Fujifilm C200", "ISO 200 • 36 EXP", 150000},
-
-    // =========================
-    // PROFESSIONAL FILM
-    // =========================
-    {"Kodak Portra 160", "ISO 160 • 36 EXP", 265000},
-    {"Kodak Portra 400", "ISO 400 • 36 EXP", 275000},
-    {"Kodak Portra 800", "ISO 800 • 36 EXP", 310000},
-    {"Kodak Ektar 100", "ISO 100 • 36 EXP", 245000},
-    {"Kodak Pro Image 100", "ISO 100 • 36 EXP", 190000},
-
-    // =========================
-    // BLACK & WHITE FILM
-    // =========================
-    {"Ilford HP5 Plus", "B&W • ISO 400 • 36 EXP", 155000},
-    {"Ilford FP4 Plus", "B&W • ISO 125 • 36 EXP", 160000},
-    {"Ilford Delta 100", "B&W • ISO 100 • 36 EXP", 185000},
-    {"Ilford Delta 400", "B&W • ISO 400 • 36 EXP", 195000},
-    {"Kodak Tri-X 400", "B&W • ISO 400 • 36 EXP", 205000},
-
-    // =========================
-    // MERCHANDISE
-    // =========================
-    {"Camera Keychain", "Camera Collectible", 35000},
-    {"Film Roll Keychain", "35mm Film Collectible", 40000},
-    {"Camera Strap", "Universal Camera Strap", 75000},
-    {"Film Case", "35mm Roll Film Storage", 55000},
-    {"Camera Pin Badge", "Collectible Metal Pin", 30000},
-    {"Photography Sticker Pack", "10pcs Sticker Pack", 25000},
-    {"Camera Cleaning Cloth", "Microfiber • 20x20 cm", 20000}};
-
-const size_t PRODUCT_COUNT = sizeof(products) / sizeof(products[0]);
-
 extern "C" {
 lv_event_t g_eez_event;
 bool g_eez_event_is_available = false;
 }
+
+namespace {
+
+struct FlowInputs {
+  eez::Value locker;
+  eez::Value phone;
+  eez::Value newPin;
+  eez::Value confirmedPin;
+  eez::Value pickupPin;
+};
+
+FlowInputs lastInputs;
+
+const char *text(const eez::Value &value) {
+  const char *result = value.getString();
+  return result ? result : "";
+}
+
+size_t digits(const eez::Value &value) {
+  return std::strlen(text(value));
+}
+
+const char *pinMatch(const FlowInputs &inputs) {
+  if (digits(inputs.newPin) != 6 || digits(inputs.confirmedPin) != 6) {
+    return "belum_lengkap";
+  }
+  return std::strcmp(text(inputs.newPin), text(inputs.confirmedPin)) == 0
+             ? "cocok"
+             : "tidak_cocok";
+}
+
+bool logInputChange(const char *name, const eez::Value &current,
+                    const eez::Value &previous, bool isPin = false) {
+  if (std::strcmp(text(current), text(previous)) == 0) {
+    return false;
+  }
+
+  if (isPin) {
+    const int count = static_cast<int>(digits(current));
+    Serial.printf("[FLOW] %s=\"%.*s\" digit=%d\n", name, count, "******", count);
+  } else {
+    Serial.printf("[FLOW] %s=\"%s\"\n", name, text(current));
+  }
+  return true;
+}
+
+void logFlowChanges() {
+  using eez::flow::getGlobalVariable;
+  const FlowInputs current{
+      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER),
+      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP),
+      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_BARU),
+      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG),
+      getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_AMBIL),
+  };
+
+  logInputChange("loker", current.locker, lastInputs.locker);
+  logInputChange("hp", current.phone, lastInputs.phone);
+  const bool newPinChanged =
+      logInputChange("pin_baru", current.newPin, lastInputs.newPin, true);
+  const bool confirmationChanged = logInputChange(
+      "pin_ulang", current.confirmedPin, lastInputs.confirmedPin, true);
+  logInputChange("pin_ambil", current.pickupPin, lastInputs.pickupPin, true);
+  if ((newPinChanged || confirmationChanged) &&
+      lv_scr_act() == objects.loker_go_confirm_pin) {
+    Serial.printf("[FLOW] validasi_pin=%s\n", pinMatch(current));
+  }
+  lastInputs = current;
+}
+
+void logScreenLoaded(int screenId) {
+  const char *name = eez::flow::getLvglObjectNameFromIndexHook(screenId - 1);
+  const eez::Value locker =
+      eez::flow::getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER);
+  Serial.printf("[FLOW] page=%s id=%d loker=\"%s\"\n",
+                name ? name : "unknown", screenId, text(locker));
+
+  if (screenId == SCREEN_ID_QRIS_PAGE) {
+    // The confirm flow clears its inputs before changing to the QRIS screen.
+    Serial.printf("[FLOW] qris_input loker=\"%s\" hp=\"%s\" pin_digit=%u "
+                  "validasi_pin=%s\n",
+                  text(locker), text(lastInputs.phone),
+                  static_cast<unsigned>(digits(lastInputs.newPin)),
+                  pinMatch(lastInputs));
+  }
+}
+
+void registerFlowScreenLogs() {
+  for (int id = _SCREEN_ID_FIRST; id <= _SCREEN_ID_LAST; ++id) {
+    lv_obj_t *screen = eez::flow::getLvglObjectFromIndexHook(id - 1);
+    if (!screen) {
+      continue;
+    }
+    lv_obj_add_event_cb(
+        screen,
+        [](lv_event_t *event) {
+          logScreenLoaded(static_cast<int>(
+              reinterpret_cast<intptr_t>(lv_event_get_user_data(event))));
+        },
+        LV_EVENT_SCREEN_LOADED, reinterpret_cast<void *>(static_cast<intptr_t>(id)));
+    if (screen == lv_scr_act()) {
+      logScreenLoaded(id);
+    }
+  }
+}
+
+} // namespace
 
 #if LV_USE_LOG != 0
 void my_print(lv_log_level_t level, const char *buf) {
@@ -171,13 +225,10 @@ void setup() {
   lv_obj_align( label, LV_ALIGN_CENTER, 0, 0 );
 #endif
   ui_init();
+  registerFlowScreenLogs();
+  logFlowChanges();
 
   Serial.printf("Display: %d x %d\n", tft.width(), tft.height());
-  // loadProducts();
-  productListManager = new ProductListManager(objects.product_list_container);
-
-  productListManager->setup();
-  productListManager->loadProducts(products, PRODUCT_COUNT);
   lv_scr_load_anim(objects.main, LV_SCR_LOAD_ANIM_MOVE_RIGHT, 300, 0, false);
 }
 
@@ -192,4 +243,5 @@ void loop() {
 
   lv_timer_handler();
   ui_tick();
+  logFlowChanges();
 }
