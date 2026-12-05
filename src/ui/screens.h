@@ -328,15 +328,6 @@ typedef struct _objects_t {
     lv_obj_t *obj274;
     lv_obj_t *obj275;
     lv_obj_t *obj276;
-    lv_obj_t *obj277;
-    lv_obj_t *obj278;
-    lv_obj_t *obj279;
-    lv_obj_t *obj280;
-    lv_obj_t *obj281;
-    lv_obj_t *obj282;
-    lv_obj_t *obj283;
-    lv_obj_t *obj284;
-    lv_obj_t *obj285;
 } objects_t;
 
 extern objects_t objects;

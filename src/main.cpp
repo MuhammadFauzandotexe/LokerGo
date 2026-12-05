@@ -134,6 +134,7 @@ void setup() {
   lv_obj_align( label, LV_ALIGN_CENTER, 0, 0 );
 #endif
   ui_init();
+  qrisPaymentFlow.begin();
   if constexpr (ENABLE_FLOW_DEBUG_LOG) {
     FlowDebugLogger::begin();
   }

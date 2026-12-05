@@ -8,19 +8,38 @@
 #include <freertos/task.h>
 #include <time.h>
 
-#include "MidtransQrisClient.h"
 #include "ui/eez-flow.h"
+#include "ui/fonts.h"
 #include "ui/screens.h"
 #include "ui/vars.h"
+
+QrisPaymentFlow *QrisPaymentFlow::activeInstance_ = nullptr;
+QrisPaymentFlow::ReplacePageFn QrisPaymentFlow::originalReplacePageHook_ =
+    nullptr;
 
 namespace {
 
 constexpr uint32_t CHARGE_TASK_STACK_BYTES = 12288;
 constexpr time_t MIN_VALID_UNIX_TIME = 1704067200; // 2024-01-01 UTC
+constexpr lv_style_selector_t MAIN_PRESSED =
+    static_cast<lv_style_selector_t>(LV_PART_MAIN) |
+    static_cast<lv_style_selector_t>(LV_STATE_PRESSED);
 
 const char *flowText(const eez::Value &value) {
   const char *text = value.getString();
   return text ? text : "";
+}
+
+void copyText(char *dst, size_t dstSize, const char *src) {
+  if (dstSize == 0) {
+    return;
+  }
+  snprintf(dst, dstSize, "%s", src ? src : "");
+}
+
+bool isValidLocker(const char *locker) {
+  return locker && std::strlen(locker) == 3 && locker[0] == 'L' &&
+         std::strspn(locker + 1, "0123456789") == 2;
 }
 
 void logPaymentError(const char *orderId,
@@ -30,25 +49,124 @@ void logPaymentError(const char *orderId,
                 result.errorMessage.c_str());
 }
 
+const char *friendlyErrorMessage(const MidtransQrisClient::Result &result) {
+  if (result.error == MidtransQrisClient::Error::Transport) {
+    if (result.transportCode == 0 && !result.errorMessage.isEmpty()) {
+      return result.errorMessage.c_str();
+    }
+    return "Koneksi ke server gagal. Periksa Wi-Fi lalu coba lagi.";
+  }
+  if (result.error == MidtransQrisClient::Error::Http) {
+    return "Server pembayaran sedang bermasalah. Coba beberapa saat lagi.";
+  }
+  if (!result.errorMessage.isEmpty()) {
+    return result.errorMessage.c_str();
+  }
+  return "Gagal membuat kode QRIS. Silakan coba lagi.";
+}
+
+lv_obj_t *createModalCard(lv_obj_t *overlay) {
+  lv_obj_t *card = lv_obj_create(overlay);
+  lv_obj_set_size(card, 228, LV_SIZE_CONTENT);
+  lv_obj_center(card);
+  lv_obj_clear_flag(card, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_style_bg_color(card, lv_color_hex(0xffffff), 0);
+  lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
+  lv_obj_set_style_radius(card, 14, 0);
+  lv_obj_set_style_border_width(card, 1, 0);
+  lv_obj_set_style_border_color(card, lv_color_hex(0xcedfeb), 0);
+  lv_obj_set_style_shadow_width(card, 16, 0);
+  lv_obj_set_style_shadow_opa(card, 40, 0);
+  lv_obj_set_style_pad_all(card, 20, 0);
+  lv_obj_set_style_pad_row(card, 12, 0);
+  lv_obj_set_flex_flow(card, LV_FLEX_FLOW_COLUMN);
+  lv_obj_set_flex_align(card, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER,
+                        LV_FLEX_ALIGN_CENTER);
+  return card;
+}
+
 } // namespace
 
-void QrisPaymentFlow::tick() {
-  const lv_obj_t *screen = lv_scr_act();
-  if (screen == objects.loker_go_confirm_pin) {
-    wasOnConfirmScreen_ = true;
-    captureConfirmedLocker();
+void QrisPaymentFlow::begin() {
+  activeInstance_ = this;
+  if (originalReplacePageHook_ == nullptr &&
+      eez::flow::replacePageHook != replacePageInterceptor) {
+    originalReplacePageHook_ = eez::flow::replacePageHook;
+    eez::flow::replacePageHook = replacePageInterceptor;
+  }
+}
+
+void QrisPaymentFlow::replacePageInterceptor(int16_t pageId, uint32_t animType,
+                                             uint32_t speed, uint32_t delay) {
+  if (activeInstance_ != nullptr) {
+    activeInstance_->handleReplacePage(pageId, animType, speed, delay);
+    return;
+  }
+  if (originalReplacePageHook_ != nullptr) {
+    originalReplacePageHook_(pageId, animType, speed, delay);
+  }
+}
+
+void QrisPaymentFlow::handleReplacePage(int16_t pageId, uint32_t animType,
+                                        uint32_t speed, uint32_t delay) {
+  if (state_ == State::Loading) {
     return;
   }
 
-  if (wasOnConfirmScreen_ && screen == objects.qris_page &&
-      confirmedLocker_[0] != '\0') {
-    startCharge();
+  if (pageId == SCREEN_ID_QRIS_PAGE &&
+      lv_scr_act() == objects.loker_go_confirm_pin) {
+    if (confirmedLocker_[0] == '\0') {
+      const auto lockerValue =
+          eez::flow::getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER);
+      const char *locker = flowText(lockerValue);
+      if (isValidLocker(locker)) {
+        copyText(confirmedLocker_, sizeof(confirmedLocker_), locker);
+      }
+    }
+
+    if (confirmedLocker_[0] != '\0') {
+      pendingAnimType_ = animType;
+      pendingAnimSpeed_ = speed;
+      pendingAnimDelay_ = delay;
+      startCharge();
+      return;
+    }
   }
-  wasOnConfirmScreen_ = false;
-  confirmedLocker_[0] = '\0';
+
+  if (originalReplacePageHook_ != nullptr) {
+    originalReplacePageHook_(pageId, animType, speed, delay);
+  }
 }
 
-void QrisPaymentFlow::captureConfirmedLocker() {
+void QrisPaymentFlow::tick() {
+  if (state_ == State::Loading) {
+    handleTaskCompletion();
+    return;
+  }
+
+  if (state_ == State::Error) {
+    if (retryRequested_) {
+      retryRequested_ = false;
+      startCharge();
+      return;
+    }
+    if (dismissRequested_) {
+      dismissRequested_ = false;
+      hideOverlay();
+      state_ = State::Idle;
+      return;
+    }
+    return;
+  }
+
+  if (lv_scr_act() == objects.loker_go_confirm_pin) {
+    captureConfirmedInputs();
+  } else {
+    clearConfirmedInputs();
+  }
+}
+
+void QrisPaymentFlow::captureConfirmedInputs() {
   using eez::flow::getGlobalVariable;
   const auto pinValue = getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_BARU);
   const auto confirmationValue =
@@ -61,7 +179,7 @@ void QrisPaymentFlow::captureConfirmedLocker() {
     return;
   }
 
-  confirmedLocker_[0] = '\0';
+  clearConfirmedInputs();
   if (std::strlen(pin) != 6 || std::strspn(pin, "0123456789") != 6 ||
       std::strcmp(pin, confirmation) != 0) {
     return;
@@ -69,15 +187,38 @@ void QrisPaymentFlow::captureConfirmedLocker() {
 
   const auto lockerValue = getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_LOKER);
   const char *locker = flowText(lockerValue);
-  if (std::strlen(locker) == 3 && locker[0] == 'L' &&
-      std::strspn(locker + 1, "0123456789") == 2) {
-    std::memcpy(confirmedLocker_, locker, sizeof(confirmedLocker_));
+  if (!isValidLocker(locker)) {
+    return;
+  }
+
+  const auto phoneValue = getGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP);
+  copyText(confirmedLocker_, sizeof(confirmedLocker_), locker);
+  copyText(confirmedPhone_, sizeof(confirmedPhone_), flowText(phoneValue));
+  copyText(confirmedPin_, sizeof(confirmedPin_), pin);
+}
+
+void QrisPaymentFlow::restoreConfirmedInputs() const {
+  if (confirmedPhone_[0] != '\0') {
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP,
+                                 eez::StringValue(confirmedPhone_));
+  }
+  if (confirmedPin_[0] != '\0') {
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_BARU,
+                                 eez::StringValue(confirmedPin_));
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG,
+                                 eez::StringValue(confirmedPin_));
   }
 }
 
+void QrisPaymentFlow::clearConfirmedInputs() {
+  confirmedLocker_[0] = '\0';
+  confirmedPhone_[0] = '\0';
+  confirmedPin_[0] = '\0';
+}
+
 void QrisPaymentFlow::startCharge() {
-  if (chargeInProgress_.exchange(true)) {
-    Serial.println("[QRIS] Charge masih berjalan");
+  if (taskOutcome_.load(std::memory_order_acquire) == TaskOutcome::Running) {
+    Serial.println("[QRIS] Request masih berjalan");
     return;
   }
 
@@ -87,36 +228,59 @@ void QrisPaymentFlow::startCharge() {
            confirmedLocker_, static_cast<unsigned long long>(ESP.getEfuseMac()),
            randomHigh, randomLow);
 
+  lastResult_ = MidtransQrisClient::Result{};
+  state_ = State::Loading;
+  retryRequested_ = false;
+  dismissRequested_ = false;
+  showLoadingOverlay();
+  taskOutcome_.store(TaskOutcome::Running, std::memory_order_release);
+
   if (xTaskCreate(chargeTask, "qris_charge", CHARGE_TASK_STACK_BYTES, this, 1,
                   nullptr) != pdPASS) {
-    Serial.println("[QRIS] Gagal memulai task charge");
-    chargeInProgress_ = false;
+    Serial.println("[QRIS] Gagal memulai task QRIS");
+    taskOutcome_.store(TaskOutcome::None, std::memory_order_release);
+    restoreConfirmedInputs();
+    state_ = State::Error;
+    showErrorOverlay("Gagal memulai proses pembayaran.");
   }
 }
 
 void QrisPaymentFlow::chargeTask(void *context) {
   auto &flow = *static_cast<QrisPaymentFlow *>(context);
   flow.charge();
-  flow.chargeInProgress_ = false;
   vTaskDelete(nullptr);
 }
 
-void QrisPaymentFlow::charge() const {
+void QrisPaymentFlow::charge() {
+  MidtransQrisClient::Result result;
+  result.orderId = orderId_;
+
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("[QRIS] Request belum dikirim, Wi-Fi belum terhubung");
+    result.error = MidtransQrisClient::Error::Transport;
+    result.errorMessage = "Wi-Fi belum terhubung";
+    lastResult_ = result;
+    taskOutcome_.store(TaskOutcome::Failed, std::memory_order_release);
     return;
   }
   if (time(nullptr) < MIN_VALID_UNIX_TIME) {
     Serial.println("[QRIS] Request belum dikirim, jam perangkat belum siap untuk TLS");
+    result.error = MidtransQrisClient::Error::InvalidInput;
+    result.errorMessage = "Jam perangkat belum tersinkron, coba lagi sebentar";
+    lastResult_ = result;
+    taskOutcome_.store(TaskOutcome::Failed, std::memory_order_release);
     return;
   }
 
   const MidtransQrisClient client;
   Serial.printf("[QRIS] Request QRIS order=%s nominal=%ld\n", orderId_,
                 static_cast<long>(amount_));
-  const auto result = client.createQris(orderId_, amount_);
+  result = client.createQris(orderId_, amount_);
+  lastResult_ = result;
+
   if (!result.ok()) {
     logPaymentError(orderId_, result);
+    taskOutcome_.store(TaskOutcome::Failed, std::memory_order_release);
     return;
   }
 
@@ -127,4 +291,167 @@ void QrisPaymentFlow::charge() const {
   Serial.printf("[QRIS] qris_url=%s\n", result.qrisUrl.c_str());
   Serial.printf("[QRIS] redirect_url=%s\n", result.redirectUrl.c_str());
   Serial.printf("[QRIS] qr_string=%s\n", result.qrString.c_str());
+  taskOutcome_.store(TaskOutcome::Succeeded, std::memory_order_release);
+}
+
+void QrisPaymentFlow::handleTaskCompletion() {
+  const TaskOutcome outcome = taskOutcome_.load(std::memory_order_acquire);
+  if (outcome != TaskOutcome::Succeeded && outcome != TaskOutcome::Failed) {
+    return;
+  }
+  taskOutcome_.store(TaskOutcome::None, std::memory_order_release);
+
+  if (outcome == TaskOutcome::Succeeded) {
+    hideOverlay();
+    state_ = State::Idle;
+    clearConfirmedInputs();
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP,
+                                 eez::StringValue(""));
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_BARU,
+                                 eez::StringValue(""));
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG,
+                                 eez::StringValue(""));
+    if (originalReplacePageHook_ != nullptr) {
+      originalReplacePageHook_(SCREEN_ID_QRIS_PAGE, pendingAnimType_,
+                               pendingAnimSpeed_, pendingAnimDelay_);
+    }
+    return;
+  }
+
+  restoreConfirmedInputs();
+  state_ = State::Error;
+  showErrorOverlay(friendlyErrorMessage(lastResult_));
+}
+
+void QrisPaymentFlow::showLoadingOverlay() {
+  hideOverlay();
+
+  overlay_ = lv_obj_create(lv_layer_top());
+  lv_obj_set_size(overlay_, LV_PCT(100), LV_PCT(100));
+  lv_obj_set_pos(overlay_, 0, 0);
+  lv_obj_add_flag(overlay_, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_clear_flag(overlay_, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_style_bg_color(overlay_, lv_color_hex(0x152534), 0);
+  lv_obj_set_style_bg_opa(overlay_, 140, 0);
+  lv_obj_set_style_border_width(overlay_, 0, 0);
+  lv_obj_set_style_radius(overlay_, 0, 0);
+  lv_obj_set_style_pad_all(overlay_, 0, 0);
+
+  lv_obj_t *card = createModalCard(overlay_);
+
+  lv_obj_t *spinner = lv_spinner_create(card, 1000, 60);
+  lv_obj_set_size(spinner, 52, 52);
+  lv_obj_set_style_arc_width(spinner, 6, LV_PART_MAIN);
+  lv_obj_set_style_arc_width(spinner, 6, LV_PART_INDICATOR);
+  lv_obj_set_style_arc_color(spinner, lv_color_hex(0xdcecf6), LV_PART_MAIN);
+  lv_obj_set_style_arc_color(spinner, lv_color_hex(0x15658f),
+                             LV_PART_INDICATOR);
+
+  lv_obj_t *title = lv_label_create(card);
+  lv_label_set_text_static(title, "Membuat QRIS...");
+  lv_obj_set_style_text_font(title, &ui_font_inter18_bold, 0);
+  lv_obj_set_style_text_color(title, lv_color_hex(0x152534), 0);
+  lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+
+  lv_obj_t *subtitle = lv_label_create(card);
+  lv_label_set_text_static(subtitle, "Mohon tunggu sebentar");
+  lv_obj_set_style_text_font(subtitle, &lv_font_montserrat_12, 0);
+  lv_obj_set_style_text_color(subtitle, lv_color_hex(0x415970), 0);
+  lv_obj_set_style_text_align(subtitle, LV_TEXT_ALIGN_CENTER, 0);
+}
+
+void QrisPaymentFlow::showErrorOverlay(const char *message) {
+  hideOverlay();
+
+  overlay_ = lv_obj_create(lv_layer_top());
+  lv_obj_set_size(overlay_, LV_PCT(100), LV_PCT(100));
+  lv_obj_set_pos(overlay_, 0, 0);
+  lv_obj_add_flag(overlay_, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_clear_flag(overlay_, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_style_bg_color(overlay_, lv_color_hex(0x152534), 0);
+  lv_obj_set_style_bg_opa(overlay_, 140, 0);
+  lv_obj_set_style_border_width(overlay_, 0, 0);
+  lv_obj_set_style_radius(overlay_, 0, 0);
+  lv_obj_set_style_pad_all(overlay_, 0, 0);
+
+  lv_obj_t *card = createModalCard(overlay_);
+
+  lv_obj_t *title = lv_label_create(card);
+  lv_label_set_text_static(title, "Gagal Membuat QRIS");
+  lv_obj_set_width(title, 188);
+  lv_label_set_long_mode(title, LV_LABEL_LONG_WRAP);
+  lv_obj_set_style_text_font(title, &ui_font_inter18_bold, 0);
+  lv_obj_set_style_text_color(title, lv_color_hex(0xc62828), 0);
+  lv_obj_set_style_text_align(title, LV_TEXT_ALIGN_CENTER, 0);
+
+  lv_obj_t *desc = lv_label_create(card);
+  lv_label_set_text(desc, message ? message : "Terjadi kesalahan.");
+  lv_obj_set_width(desc, 188);
+  lv_label_set_long_mode(desc, LV_LABEL_LONG_WRAP);
+  lv_obj_set_style_text_font(desc, &lv_font_montserrat_12, 0);
+  lv_obj_set_style_text_color(desc, lv_color_hex(0x415970), 0);
+  lv_obj_set_style_text_align(desc, LV_TEXT_ALIGN_CENTER, 0);
+
+  lv_obj_t *actions = lv_obj_create(card);
+  lv_obj_set_size(actions, 188, LV_SIZE_CONTENT);
+  lv_obj_clear_flag(actions, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_style_bg_opa(actions, LV_OPA_TRANSP, 0);
+  lv_obj_set_style_border_width(actions, 0, 0);
+  lv_obj_set_style_pad_all(actions, 0, 0);
+  lv_obj_set_style_pad_column(actions, 8, 0);
+  lv_obj_set_flex_flow(actions, LV_FLEX_FLOW_ROW);
+
+  lv_obj_t *dismissBtn = lv_btn_create(actions);
+  lv_obj_set_height(dismissBtn, 40);
+  lv_obj_set_flex_grow(dismissBtn, 1);
+  lv_obj_set_style_bg_color(dismissBtn, lv_color_hex(0xffffff), 0);
+  lv_obj_set_style_bg_color(dismissBtn, lv_color_hex(0xdcecf6), MAIN_PRESSED);
+  lv_obj_set_style_border_width(dismissBtn, 1, 0);
+  lv_obj_set_style_border_color(dismissBtn, lv_color_hex(0xcedfeb), 0);
+  lv_obj_set_style_radius(dismissBtn, 10, 0);
+  lv_obj_set_style_shadow_width(dismissBtn, 0, 0);
+  lv_obj_add_event_cb(dismissBtn, onDismissClicked, LV_EVENT_CLICKED, this);
+
+  lv_obj_t *dismissLabel = lv_label_create(dismissBtn);
+  lv_label_set_text_static(dismissLabel, "Tutup");
+  lv_obj_set_style_text_font(dismissLabel, &lv_font_montserrat_14, 0);
+  lv_obj_set_style_text_color(dismissLabel, lv_color_hex(0x152534), 0);
+  lv_obj_center(dismissLabel);
+
+  lv_obj_t *retryBtn = lv_btn_create(actions);
+  lv_obj_set_height(retryBtn, 40);
+  lv_obj_set_flex_grow(retryBtn, 1);
+  lv_obj_set_style_bg_color(retryBtn, lv_color_hex(0x15658f), 0);
+  lv_obj_set_style_bg_color(retryBtn, lv_color_hex(0x114f71), MAIN_PRESSED);
+  lv_obj_set_style_border_width(retryBtn, 0, 0);
+  lv_obj_set_style_radius(retryBtn, 10, 0);
+  lv_obj_set_style_shadow_width(retryBtn, 0, 0);
+  lv_obj_add_event_cb(retryBtn, onRetryClicked, LV_EVENT_CLICKED, this);
+
+  lv_obj_t *retryLabel = lv_label_create(retryBtn);
+  lv_label_set_text_static(retryLabel, "Coba Lagi");
+  lv_obj_set_style_text_font(retryLabel, &lv_font_montserrat_14, 0);
+  lv_obj_set_style_text_color(retryLabel, lv_color_hex(0xffffff), 0);
+  lv_obj_center(retryLabel);
+}
+
+void QrisPaymentFlow::hideOverlay() {
+  if (overlay_ != nullptr) {
+    lv_obj_del(overlay_);
+    overlay_ = nullptr;
+  }
+}
+
+void QrisPaymentFlow::onRetryClicked(lv_event_t *event) {
+  auto *flow = static_cast<QrisPaymentFlow *>(lv_event_get_user_data(event));
+  if (flow != nullptr) {
+    flow->retryRequested_ = true;
+  }
+}
+
+void QrisPaymentFlow::onDismissClicked(lv_event_t *event) {
+  auto *flow = static_cast<QrisPaymentFlow *>(lv_event_get_user_data(event));
+  if (flow != nullptr) {
+    flow->dismissRequested_ = true;
+  }
 }
