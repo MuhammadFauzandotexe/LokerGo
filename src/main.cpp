@@ -3,6 +3,7 @@
 
 #include "lokergo/FlowDebugLogger.h"
 #include "lokergo/NetworkTime.h"
+#include "lokergo/QrisPaymentFlow.h"
 #include "lovyanGfxSetup.h"
 #include "ui/actions.h"
 #include "ui/screens.h"
@@ -19,6 +20,10 @@ static constexpr NetworkTime::Config NETWORK_CONFIG{
     "1.id.pool.ntp.org",
 };
 static NetworkTime networkTime(NETWORK_CONFIG);
+
+// Keep this amount aligned with the tariff shown on the TFT.
+static constexpr int32_t DEPOSIT_FEE_IDR = 5000;
+static QrisPaymentFlow qrisPaymentFlow(DEPOSIT_FEE_IDR);
 
 #define TFT_HOR_RES SCREEN_WIDTH
 #define TFT_VER_RES SCREEN_HEIGHT
@@ -149,6 +154,7 @@ void loop() {
 
   lv_timer_handler();
   ui_tick();
+  qrisPaymentFlow.tick();
   if constexpr (ENABLE_FLOW_DEBUG_LOG) {
     FlowDebugLogger::tick();
   }

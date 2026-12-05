@@ -1,6 +1,7 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[lokergo.eez-project]:/userPages/8",
+    "selectedUserPageObject": "[lokergo.eez-project]:/userPages/0",
+    "selectedActionObject": "[lokergo.eez-project]:/actions/-1",
     "subnavigationSelectedItems": {}
   },
   "layoutModel": {
@@ -129,7 +130,7 @@
                 {
                   "type": "tabset",
                   "id": "#6b2b23c4-6cb1-4363-a9ed-adb3013d8e2b",
-                  "weight": 1,
+                  "weight": 1.855907780979827,
                   "enableClose": false,
                   "children": [
                     {
@@ -161,7 +162,7 @@
                 {
                   "type": "tabset",
                   "id": "#82579f06-fb73-4ebe-9410-7fa014f85b52",
-                  "weight": 1,
+                  "weight": 0.1440922190201729,
                   "enableClose": false,
                   "children": [
                     {
@@ -195,17 +196,17 @@
             {
               "type": "tabset",
               "id": "EDITORS",
-              "weight": 48.23300970873787,
+              "weight": 56.093881237299584,
               "enableDeleteWhenEmpty": false,
               "enableClose": false,
               "children": [
                 {
                   "type": "tab",
-                  "id": "#d488f5fb-2e09-40e5-ac50-edb0b38e88dc",
-                  "name": "Beranda",
+                  "id": "#a7c01eb7-d3e1-4a7f-855d-2ae0b297c278",
+                  "name": "QRISPage",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[lokergo.eez-project]:/userPages/8",
+                    "objectPath": "[lokergo.eez-project]:/userPages/0",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -239,7 +240,7 @@
             {
               "type": "row",
               "id": "#0134b10c-6689-4792-a264-c802b0da2d52",
-              "weight": 20,
+              "weight": 12.13912847143824,
               "children": [
                 {
                   "type": "tabset",
@@ -1084,7 +1085,9 @@
   "objects": {
     "[lokergo.eez-project]:/userPages/0[flow-state]": {
       "selectionFront": {},
-      "selectionBack": {},
+      "selectionBack": {
+        "0": {}
+      },
       "transform": {
         "translate": {
           "x": -136,
@@ -1169,9 +1172,7 @@
     },
     "[lokergo.eez-project]:/userPages/3[flow-state]": {
       "selectionFront": {},
-      "selectionBack": {
-        "0": {}
-      },
+      "selectionBack": {},
       "transform": {
         "translate": {
           "x": -136,
@@ -1226,12 +1227,15 @@
         "0": {
           "0": {},
           "1": {}
+        },
+        "5": {
+          "$selected": true
         }
       },
       "transform": {
         "translate": {
           "x": -136,
-          "y": -240
+          "y": -360
         },
         "scale": 1
       },
@@ -1240,6 +1244,26 @@
         "position": 0,
         "secondToPx": 200,
         "scrollLeft": 0
+      }
+    },
+    "[lokergo.eez-project]:/actions/1[flow-state]": {
+      "selection": {},
+      "transform": {
+        "translate": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1
+      }
+    },
+    "[lokergo.eez-project]:/actions/0[flow-state]": {
+      "selection": {},
+      "transform": {
+        "translate": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1
       }
     }
   },
