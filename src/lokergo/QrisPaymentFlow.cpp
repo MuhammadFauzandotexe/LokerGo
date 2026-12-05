@@ -20,6 +20,9 @@ QrisPaymentFlow::ReplacePageFn QrisPaymentFlow::originalReplacePageHook_ =
 namespace {
 
 constexpr uint32_t CHARGE_TASK_STACK_BYTES = 12288;
+constexpr uint32_t INQUIRY_TASK_STACK_BYTES = 12288;
+constexpr uint32_t MIN_INQUIRY_INTERVAL_MS = 1000;
+constexpr uint32_t MIN_INQUIRY_TIMEOUT_MS = 5000;
 constexpr time_t MIN_VALID_UNIX_TIME = 1704067200; // 2024-01-01 UTC
 constexpr lv_style_selector_t MAIN_PRESSED =
     static_cast<lv_style_selector_t>(LV_PART_MAIN) |
@@ -87,6 +90,21 @@ lv_obj_t *createModalCard(lv_obj_t *overlay) {
 
 } // namespace
 
+QrisPaymentFlow::QrisPaymentFlow(Config config) : config_(config) {
+  setInquiryIntervalMs(config.inquiryIntervalMs);
+  setInquiryTimeoutMs(config.inquiryTimeoutMs);
+}
+
+void QrisPaymentFlow::setInquiryIntervalMs(uint32_t intervalMs) {
+  config_.inquiryIntervalMs =
+      intervalMs < MIN_INQUIRY_INTERVAL_MS ? MIN_INQUIRY_INTERVAL_MS : intervalMs;
+}
+
+void QrisPaymentFlow::setInquiryTimeoutMs(uint32_t timeoutMs) {
+  config_.inquiryTimeoutMs =
+      timeoutMs < MIN_INQUIRY_TIMEOUT_MS ? MIN_INQUIRY_TIMEOUT_MS : timeoutMs;
+}
+
 void QrisPaymentFlow::begin() {
   activeInstance_ = this;
   if (originalReplacePageHook_ == nullptr &&
@@ -113,6 +131,11 @@ void QrisPaymentFlow::handleReplacePage(int16_t pageId, uint32_t animType,
     return;
   }
 
+  if (state_ == State::Polling && pageId != SCREEN_ID_QRIS_PAGE) {
+    Serial.println("[QRIS] Inquiry dihentikan karena keluar dari halaman QRIS");
+    stopInquiry();
+  }
+
   if (pageId == SCREEN_ID_QRIS_PAGE &&
       lv_scr_act() == objects.loker_go_confirm_pin) {
     if (confirmedLocker_[0] == '\0') {
@@ -133,12 +156,12 @@ void QrisPaymentFlow::handleReplacePage(int16_t pageId, uint32_t animType,
     }
   }
 
-  if (originalReplacePageHook_ != nullptr) {
-    originalReplacePageHook_(pageId, animType, speed, delay);
-  }
+  navigateToScreen(pageId, animType, speed, delay);
 }
 
 void QrisPaymentFlow::tick() {
+  drainInquiryResult();
+
   if (state_ == State::Loading) {
     handleTaskCompletion();
     return;
@@ -156,6 +179,11 @@ void QrisPaymentFlow::tick() {
       state_ = State::Idle;
       return;
     }
+    return;
+  }
+
+  if (state_ == State::Polling) {
+    tickInquiry();
     return;
   }
 
@@ -222,6 +250,8 @@ void QrisPaymentFlow::startCharge() {
     return;
   }
 
+  stopInquiry();
+
   const auto randomHigh = static_cast<unsigned long>(esp_random());
   const auto randomLow = static_cast<unsigned long>(esp_random());
   snprintf(orderId_, sizeof(orderId_), "LKG-%s-%012llx-%08lx%08lx",
@@ -274,8 +304,8 @@ void QrisPaymentFlow::charge() {
 
   const MidtransQrisClient client;
   Serial.printf("[QRIS] Request QRIS order=%s nominal=%ld\n", orderId_,
-                static_cast<long>(amount_));
-  result = client.createQris(orderId_, amount_);
+                static_cast<long>(config_.amount));
+  result = client.createQris(orderId_, config_.amount);
   lastResult_ = result;
 
   if (!result.ok()) {
@@ -313,7 +343,6 @@ void QrisPaymentFlow::handleTaskCompletion() {
     }
 
     hideOverlay();
-    state_ = State::Idle;
     clearConfirmedInputs();
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP,
                                  eez::StringValue(""));
@@ -321,16 +350,173 @@ void QrisPaymentFlow::handleTaskCompletion() {
                                  eez::StringValue(""));
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG,
                                  eez::StringValue(""));
-    if (originalReplacePageHook_ != nullptr) {
-      originalReplacePageHook_(SCREEN_ID_QRIS_PAGE, pendingAnimType_,
-                               pendingAnimSpeed_, pendingAnimDelay_);
-    }
+    navigateToScreen(SCREEN_ID_QRIS_PAGE, pendingAnimType_, pendingAnimSpeed_,
+                     pendingAnimDelay_);
+    startInquiry();
     return;
   }
 
   restoreConfirmedInputs();
   state_ = State::Error;
   showErrorOverlay(friendlyErrorMessage(lastResult_));
+}
+
+void QrisPaymentFlow::startInquiry() {
+  ++inquirySessionId_;
+  pollingInquiryUrl_[0] = '\0';
+  pollingOrderId_[0] = '\0';
+  lastInquiryResult_ = MidtransQrisClient::StatusResult{};
+
+  if (lastResult_.inquiryUrl.isEmpty()) {
+    Serial.println("[QRIS] inquiry_url kosong, inquiry tidak dimulai");
+    state_ = State::Idle;
+    return;
+  }
+
+  copyText(pollingInquiryUrl_, sizeof(pollingInquiryUrl_),
+           lastResult_.inquiryUrl.c_str());
+  copyText(pollingOrderId_, sizeof(pollingOrderId_),
+           lastResult_.orderId.c_str());
+
+  const uint32_t now = millis();
+  inquiryStartedAtMs_ = now;
+  lastInquiryAtMs_ = now;
+  seenQrisScreen_ = (lv_scr_act() == objects.qris_page);
+  state_ = State::Polling;
+
+  Serial.printf("[QRIS] Mulai inquiry order=%s interval=%lu ms timeout=%lu ms\n",
+                pollingOrderId_,
+                static_cast<unsigned long>(config_.inquiryIntervalMs),
+                static_cast<unsigned long>(config_.inquiryTimeoutMs));
+}
+
+void QrisPaymentFlow::stopInquiry() {
+  ++inquirySessionId_;
+  pollingInquiryUrl_[0] = '\0';
+  pollingOrderId_[0] = '\0';
+  seenQrisScreen_ = false;
+  if (state_ == State::Polling) {
+    state_ = State::Idle;
+  }
+}
+
+void QrisPaymentFlow::tickInquiry() {
+  if (lv_scr_act() == objects.qris_page) {
+    seenQrisScreen_ = true;
+  } else if (seenQrisScreen_) {
+    Serial.println("[QRIS] Inquiry dihentikan, layar aktif bukan QRISPage");
+    stopInquiry();
+    return;
+  }
+
+  const uint32_t now = millis();
+  const uint32_t elapsedMs = now - inquiryStartedAtMs_;
+  if (elapsedMs >= config_.inquiryTimeoutMs) {
+    Serial.printf("[QRIS] Inquiry timeout (%lu ms) order=%s, buka halaman gagal\n",
+                  static_cast<unsigned long>(elapsedMs), pollingOrderId_);
+    stopInquiry();
+    navigateToScreen(SCREEN_ID_LOKER_GO_QRIS_EXPIRED);
+    return;
+  }
+
+  if (inquiryTaskRunning_.load(std::memory_order_acquire) ||
+      inquiryResultReady_.load(std::memory_order_acquire)) {
+    return;
+  }
+
+  if (now - lastInquiryAtMs_ >= config_.inquiryIntervalMs) {
+    lastInquiryAtMs_ = now;
+    launchInquiryTask();
+  }
+}
+
+void QrisPaymentFlow::launchInquiryTask() {
+  if (pollingInquiryUrl_[0] == '\0') {
+    return;
+  }
+
+  copyText(activeInquiryUrl_, sizeof(activeInquiryUrl_), pollingInquiryUrl_);
+  copyText(activeOrderId_, sizeof(activeOrderId_), pollingOrderId_);
+  taskInquirySessionId_ = inquirySessionId_;
+  inquiryTaskRunning_.store(true, std::memory_order_release);
+
+  if (xTaskCreate(inquiryTask, "qris_inquiry", INQUIRY_TASK_STACK_BYTES, this,
+                  1, nullptr) != pdPASS) {
+    Serial.println("[QRIS] Gagal memulai task inquiry");
+    inquiryTaskRunning_.store(false, std::memory_order_release);
+  }
+}
+
+void QrisPaymentFlow::inquiryTask(void *context) {
+  auto &flow = *static_cast<QrisPaymentFlow *>(context);
+  flow.runInquiry();
+  vTaskDelete(nullptr);
+}
+
+void QrisPaymentFlow::runInquiry() {
+  MidtransQrisClient::StatusResult result;
+  result.orderId = activeOrderId_;
+
+  if (WiFi.status() != WL_CONNECTED) {
+    result.error = MidtransQrisClient::Error::Transport;
+    result.errorMessage = "Wi-Fi belum terhubung";
+  } else {
+    const MidtransQrisClient client;
+    result = client.checkTransactionStatus(activeInquiryUrl_);
+  }
+
+  taskInquiryResult_ = result;
+  inquiryResultReady_.store(true, std::memory_order_release);
+  inquiryTaskRunning_.store(false, std::memory_order_release);
+}
+
+void QrisPaymentFlow::drainInquiryResult() {
+  if (!inquiryResultReady_.load(std::memory_order_acquire) ||
+      inquiryTaskRunning_.load(std::memory_order_acquire)) {
+    return;
+  }
+
+  const MidtransQrisClient::StatusResult result = taskInquiryResult_;
+  const uint32_t resultSessionId = taskInquirySessionId_;
+  inquiryResultReady_.store(false, std::memory_order_release);
+
+  if (state_ != State::Polling || resultSessionId != inquirySessionId_) {
+    return;
+  }
+
+  lastInquiryResult_ = result;
+  if (!result.ok()) {
+    Serial.printf("[QRIS] Inquiry gagal order=%s http=%d transport=%d pesan=%s\n",
+                  pollingOrderId_, result.httpStatus, result.transportCode,
+                  result.errorMessage.c_str());
+    return;
+  }
+
+  Serial.printf("[QRIS] Inquiry order=%s http=%d status=%s fraud=%s\n",
+                pollingOrderId_, result.httpStatus,
+                result.transactionStatus.c_str(), result.fraudStatus.c_str());
+
+  if (result.isPaid()) {
+    Serial.printf("[QRIS] Pembayaran berhasil order=%s transaksi=%s\n",
+                  pollingOrderId_, result.transactionId.c_str());
+    stopInquiry();
+    navigateToScreen(SCREEN_ID_PAYMENT_SUCCESS_PAGE);
+    return;
+  }
+
+  if (result.isTerminalFailure()) {
+    Serial.printf("[QRIS] Pembayaran gagal/kedaluwarsa order=%s status=%s\n",
+                  pollingOrderId_, result.transactionStatus.c_str());
+    stopInquiry();
+    navigateToScreen(SCREEN_ID_LOKER_GO_QRIS_EXPIRED);
+  }
+}
+
+void QrisPaymentFlow::navigateToScreen(int16_t screenId, uint32_t animType,
+                                       uint32_t speed, uint32_t delay) {
+  if (originalReplacePageHook_ != nullptr) {
+    originalReplacePageHook_(screenId, animType, speed, delay);
+  }
 }
 
 void QrisPaymentFlow::showLoadingOverlay() {

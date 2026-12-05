@@ -22,8 +22,15 @@ static constexpr NetworkTime::Config NETWORK_CONFIG{
 static NetworkTime networkTime(NETWORK_CONFIG);
 
 // Keep this amount aligned with the tariff shown on the TFT.
-static constexpr int32_t DEPOSIT_FEE_IDR = 5000;
-static QrisPaymentFlow qrisPaymentFlow(DEPOSIT_FEE_IDR);
+static constexpr int32_t DEPOSIT_FEE_IDR = 100;
+static constexpr uint32_t QRIS_INQUIRY_INTERVAL_MS = 3UL * 1000UL;
+static constexpr uint32_t QRIS_INQUIRY_TIMEOUT_MS = 3UL * 60UL * 1000UL;
+static constexpr QrisPaymentFlow::Config QRIS_CONFIG{
+    DEPOSIT_FEE_IDR,
+    QRIS_INQUIRY_INTERVAL_MS,
+    QRIS_INQUIRY_TIMEOUT_MS,
+};
+static QrisPaymentFlow qrisPaymentFlow(QRIS_CONFIG);
 
 #define TFT_HOR_RES SCREEN_WIDTH
 #define TFT_VER_RES SCREEN_HEIGHT

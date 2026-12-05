@@ -8,19 +8,36 @@
 
 class QrisPaymentFlow {
 public:
-  explicit QrisPaymentFlow(int32_t amount) : amount_(amount) {}
+  struct Config {
+    int32_t amount = 5000;
+    uint32_t inquiryIntervalMs = 3000;
+    uint32_t inquiryTimeoutMs = 180000;
+  };
+
+  explicit QrisPaymentFlow(Config config);
+  explicit QrisPaymentFlow(int32_t amount)
+      : QrisPaymentFlow(Config{amount, 3000, 180000}) {}
 
   // Call once after ui_init() to intercept navigation to QRISPage.
   void begin();
   void tick();
 
+  void setInquiryIntervalMs(uint32_t intervalMs);
+  void setInquiryTimeoutMs(uint32_t timeoutMs);
+  uint32_t inquiryIntervalMs() const { return config_.inquiryIntervalMs; }
+  uint32_t inquiryTimeoutMs() const { return config_.inquiryTimeoutMs; }
+
   const MidtransQrisClient::Result &lastResult() const { return lastResult_; }
+  const MidtransQrisClient::StatusResult &lastInquiryResult() const {
+    return lastInquiryResult_;
+  }
 
 private:
   enum class State : uint8_t {
     Idle,
     Loading,
     Error,
+    Polling,
   };
 
   enum class TaskOutcome : uint8_t {
@@ -36,6 +53,7 @@ private:
   static void replacePageInterceptor(int16_t pageId, uint32_t animType,
                                      uint32_t speed, uint32_t delay);
   static void chargeTask(void *context);
+  static void inquiryTask(void *context);
   static void onRetryClicked(lv_event_t *event);
   static void onDismissClicked(lv_event_t *event);
 
@@ -47,6 +65,16 @@ private:
   void startCharge();
   void charge();
   void handleTaskCompletion();
+
+  void startInquiry();
+  void stopInquiry();
+  void tickInquiry();
+  void launchInquiryTask();
+  void runInquiry();
+  void drainInquiryResult();
+  void navigateToScreen(int16_t screenId, uint32_t animType = 0,
+                        uint32_t speed = 0, uint32_t delay = 0);
+
   void showLoadingOverlay();
   void showErrorOverlay(const char *message);
   void hideOverlay();
@@ -54,7 +82,7 @@ private:
   static QrisPaymentFlow *activeInstance_;
   static ReplacePageFn originalReplacePageHook_;
 
-  const int32_t amount_;
+  Config config_;
   State state_ = State::Idle;
   std::atomic<TaskOutcome> taskOutcome_{TaskOutcome::None};
   bool retryRequested_ = false;
@@ -69,6 +97,21 @@ private:
   char confirmedPin_[8]{};
   char orderId_[48]{};
 
+  // Inquiry polling state.
+  uint32_t inquirySessionId_ = 0;
+  uint32_t taskInquirySessionId_ = 0;
+  uint32_t inquiryStartedAtMs_ = 0;
+  uint32_t lastInquiryAtMs_ = 0;
+  bool seenQrisScreen_ = false;
+  char pollingInquiryUrl_[256]{};
+  char pollingOrderId_[48]{};
+  char activeInquiryUrl_[256]{};
+  char activeOrderId_[48]{};
+  std::atomic<bool> inquiryTaskRunning_{false};
+  std::atomic<bool> inquiryResultReady_{false};
+
   MidtransQrisClient::Result lastResult_{};
+  MidtransQrisClient::StatusResult taskInquiryResult_{};
+  MidtransQrisClient::StatusResult lastInquiryResult_{};
   lv_obj_t *overlay_ = nullptr;
 };
