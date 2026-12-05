@@ -45,6 +45,22 @@ bool isValidLocker(const char *locker) {
          std::strspn(locker + 1, "0123456789") == 2;
 }
 
+String formatRupiah(int32_t amount) {
+  const uint32_t value = amount > 0 ? static_cast<uint32_t>(amount) : 0;
+  const String digits = String(value);
+  const int len = digits.length();
+  String formatted;
+  formatted.reserve(len + len / 3 + 3);
+  formatted += "Rp ";
+  for (int i = 0; i < len; ++i) {
+    formatted += digits[i];
+    if ((len - i - 1) % 3 == 0 && i != len - 1) {
+      formatted += '.';
+    }
+  }
+  return formatted;
+}
+
 void logPaymentError(const char *orderId,
                      const MidtransQrisClient::Result &result) {
   Serial.printf("[QRIS] Request gagal order=%s http=%d transport=%d pesan=%s\n",
@@ -343,6 +359,7 @@ void QrisPaymentFlow::handleTaskCompletion() {
     }
 
     hideOverlay();
+    updateAmountLabel(confirmedLocker_);
     clearConfirmedInputs();
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP,
                                  eez::StringValue(""));
@@ -350,6 +367,8 @@ void QrisPaymentFlow::handleTaskCompletion() {
                                  eez::StringValue(""));
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_PIN_ULANG,
                                  eez::StringValue(""));
+    lastCountdownSeconds_ = UINT32_MAX;
+    updateCountdownLabel((config_.inquiryTimeoutMs + 999UL) / 1000UL);
     navigateToScreen(SCREEN_ID_QRIS_PAGE, pendingAnimType_, pendingAnimSpeed_,
                      pendingAnimDelay_);
     startInquiry();
@@ -411,6 +430,11 @@ void QrisPaymentFlow::tickInquiry() {
 
   const uint32_t now = millis();
   const uint32_t elapsedMs = now - inquiryStartedAtMs_;
+  const uint32_t remainingMs =
+      elapsedMs >= config_.inquiryTimeoutMs ? 0
+                                            : (config_.inquiryTimeoutMs - elapsedMs);
+  updateCountdownLabel((remainingMs + 999UL) / 1000UL);
+
   if (elapsedMs >= config_.inquiryTimeoutMs) {
     Serial.printf("[QRIS] Inquiry timeout (%lu ms) order=%s, buka halaman gagal\n",
                   static_cast<unsigned long>(elapsedMs), pollingOrderId_);
@@ -428,6 +452,34 @@ void QrisPaymentFlow::tickInquiry() {
     lastInquiryAtMs_ = now;
     launchInquiryTask();
   }
+}
+
+void QrisPaymentFlow::updateAmountLabel(const char *locker) const {
+  if (objects.qris_amount_placeholder == nullptr) {
+    return;
+  }
+  const String formattedAmount = formatRupiah(config_.amount);
+  String text;
+  if (locker != nullptr && *locker != '\0') {
+    text = String(locker) + " - " + formattedAmount;
+  } else {
+    text = formattedAmount;
+  }
+  lv_label_set_text(objects.qris_amount_placeholder, text.c_str());
+}
+
+void QrisPaymentFlow::updateCountdownLabel(uint32_t remainingSeconds) {
+  if (objects.qris_counter_down_placeholder == nullptr ||
+      remainingSeconds == lastCountdownSeconds_) {
+    return;
+  }
+  lastCountdownSeconds_ = remainingSeconds;
+  const uint32_t minutes = remainingSeconds / 60UL;
+  const uint32_t seconds = remainingSeconds % 60UL;
+  char text[12];
+  snprintf(text, sizeof(text), "%02lu:%02lu", static_cast<unsigned long>(minutes),
+           static_cast<unsigned long>(seconds));
+  lv_label_set_text(objects.qris_counter_down_placeholder, text);
 }
 
 void QrisPaymentFlow::launchInquiryTask() {

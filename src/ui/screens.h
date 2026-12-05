@@ -56,12 +56,14 @@ typedef struct _objects_t {
     lv_obj_t *obj2;
     lv_obj_t *obj3;
     lv_obj_t *obj4;
+    lv_obj_t *qris_amount_placeholder;
     lv_obj_t *obj5;
+    lv_obj_t *qris_counter_down_placeholder;
     lv_obj_t *obj6;
     lv_obj_t *obj7;
+    lv_obj_t *qris_placeholder;
     lv_obj_t *obj8;
     lv_obj_t *obj9;
-    lv_obj_t *qris_placeholder;
     lv_obj_t *obj10;
     lv_obj_t *obj11;
     lv_obj_t *obj12;
@@ -327,8 +329,6 @@ typedef struct _objects_t {
     lv_obj_t *obj272;
     lv_obj_t *obj273;
     lv_obj_t *obj274;
-    lv_obj_t *obj275;
-    lv_obj_t *obj276;
 } objects_t;
 
 extern objects_t objects;

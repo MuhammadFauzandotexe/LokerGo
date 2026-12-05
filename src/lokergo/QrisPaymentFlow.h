@@ -69,6 +69,8 @@ private:
   void startInquiry();
   void stopInquiry();
   void tickInquiry();
+  void updateAmountLabel(const char *locker) const;
+  void updateCountdownLabel(uint32_t remainingSeconds);
   void launchInquiryTask();
   void runInquiry();
   void drainInquiryResult();
@@ -102,6 +104,7 @@ private:
   uint32_t taskInquirySessionId_ = 0;
   uint32_t inquiryStartedAtMs_ = 0;
   uint32_t lastInquiryAtMs_ = 0;
+  uint32_t lastCountdownSeconds_ = UINT32_MAX;
   bool seenQrisScreen_ = false;
   char pollingInquiryUrl_[256]{};
   char pollingOrderId_[48]{};
