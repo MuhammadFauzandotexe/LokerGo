@@ -302,6 +302,16 @@ void QrisPaymentFlow::handleTaskCompletion() {
   taskOutcome_.store(TaskOutcome::None, std::memory_order_release);
 
   if (outcome == TaskOutcome::Succeeded) {
+    if (objects.qris_placeholder == nullptr || lastResult_.qrString.isEmpty() ||
+        lv_qrcode_update(objects.qris_placeholder, lastResult_.qrString.c_str(),
+                         lastResult_.qrString.length()) != LV_RES_OK) {
+      Serial.println("[QRIS] Gagal update qris_placeholder dengan qr_string");
+      restoreConfirmedInputs();
+      state_ = State::Error;
+      showErrorOverlay("Gagal menampilkan kode QRIS. Silakan coba lagi.");
+      return;
+    }
+
     hideOverlay();
     state_ = State::Idle;
     clearConfirmedInputs();
