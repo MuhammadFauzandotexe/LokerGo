@@ -2,6 +2,8 @@
 #include <lvgl.h>
 
 #include "lokergo/FlowDebugLogger.h"
+#include "lokergo/LockerAvailability.h"
+#include "lokergo/LockerOpenFlow.h"
 #include "lokergo/NetworkTime.h"
 #include "lokergo/QrisPaymentFlow.h"
 #include "lovyanGfxSetup.h"
@@ -31,6 +33,10 @@ static constexpr QrisPaymentFlow::Config QRIS_CONFIG{
     QRIS_INQUIRY_TIMEOUT_MS,
 };
 static QrisPaymentFlow qrisPaymentFlow(QRIS_CONFIG);
+static LockerAvailability lockerAvailability;
+static constexpr uint32_t DEPOSIT_DONE_AUTO_HOME_MS = 10UL * 1000UL;
+static LockerOpenFlow lockerOpenFlow(
+    LockerOpenFlow::Config{DEPOSIT_DONE_AUTO_HOME_MS});
 
 #define TFT_HOR_RES SCREEN_WIDTH
 #define TFT_VER_RES SCREEN_HEIGHT
@@ -141,7 +147,9 @@ void setup() {
   lv_obj_align( label, LV_ALIGN_CENTER, 0, 0 );
 #endif
   ui_init();
+  lockerAvailability.begin();
   qrisPaymentFlow.begin();
+  lockerOpenFlow.begin();
   if constexpr (ENABLE_FLOW_DEBUG_LOG) {
     FlowDebugLogger::begin();
   }
@@ -163,6 +171,7 @@ void loop() {
   lv_timer_handler();
   ui_tick();
   qrisPaymentFlow.tick();
+  lockerOpenFlow.tick();
   if constexpr (ENABLE_FLOW_DEBUG_LOG) {
     FlowDebugLogger::tick();
   }

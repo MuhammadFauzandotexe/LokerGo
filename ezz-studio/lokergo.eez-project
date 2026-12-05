@@ -1385,7 +1385,7 @@
                     }
                   },
                   "groupIndex": 0,
-                  "text": "Masukkan barang Anda,\nlalu tutup pintu dengan rapat.",
+                  "text": "Tekan tombol di bawah untuk\nmembuka pintu loker Anda.",
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false,
@@ -1493,7 +1493,7 @@
                     }
                   },
                   "groupIndex": 0,
-                  "text": "Menunggu pintu ditutup...",
+                  "text": "Loker siap dibuka",
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false,
@@ -1548,6 +1548,7 @@
               },
               "timeline": [],
               "eventHandlers": [],
+              "identifier": "btn_open_locker",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -1587,7 +1588,7 @@
                     "definition": {
                       "MAIN": {
                         "DEFAULT": {
-                          "text_color": "#415970",
+                          "text_color": "#FFFFFF",
                           "text_font": "Inter18Bold",
                           "text_align": "CENTER",
                           "bg_opa": 0,
@@ -1601,19 +1602,18 @@
                     }
                   },
                   "groupIndex": 0,
-                  "text": "Selesai",
+                  "text": "Buka Loker",
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false,
                   "useStaticText": true
                 }
               ],
-              "widgetFlags": "",
+              "widgetFlags": "PRESS_LOCK",
               "hiddenFlagType": "literal",
-              "clickableFlag": false,
+              "clickableFlag": true,
               "clickableFlagType": "literal",
               "checkedStateType": "literal",
-              "disabledState": true,
               "disabledStateType": "literal",
               "states": "",
               "localStyles": {
@@ -1621,12 +1621,12 @@
                 "definition": {
                   "MAIN": {
                     "DEFAULT": {
-                      "bg_color": "#DDE6ED",
+                      "bg_color": "#15658F",
                       "bg_opa": 255,
                       "bg_grad_dir": "NONE",
                       "radius": 11,
                       "border_width": 0,
-                      "border_color": "#DDE6ED",
+                      "border_color": "#15658F",
                       "border_opa": 255,
                       "shadow_width": 0,
                       "outline_width": 0,
@@ -1634,6 +1634,9 @@
                       "pad_right": 0,
                       "pad_top": 0,
                       "pad_bottom": 0
+                    },
+                    "PRESSED": {
+                      "bg_color": "#114F71"
                     }
                   }
                 }
@@ -12431,7 +12434,7 @@
                 }
               },
               "groupIndex": 0,
-              "text": "Penitipan selesai",
+              "text": "Loker berhasil dibuka",
               "textType": "literal",
               "longMode": "WRAP",
               "recolor": false,
@@ -12614,11 +12617,11 @@
                     }
                   },
                   "groupIndex": 0,
-                  "text": "\"Barang dititipkan di \" + lokergo_loker",
+                  "text": "\"Loker \" + lokergo_loker + \" terbuka\"",
                   "textType": "expression",
                   "longMode": "WRAP",
                   "recolor": false,
-                  "previewValue": "Barang dititipkan di L01",
+                  "previewValue": "Loker L01 terbuka",
                   "useStaticText": true
                 },
                 {
@@ -12668,7 +12671,7 @@
                     }
                   },
                   "groupIndex": 0,
-                  "text": "Gunakan PIN Anda untuk\nmembuka loker ini kembali.",
+                  "text": "Masukkan barang Anda lalu tutup\npintu loker dengan rapat.",
                   "textType": "literal",
                   "longMode": "WRAP",
                   "recolor": false,
@@ -12705,6 +12708,60 @@
                 }
               },
               "groupIndex": 0
+            },
+            {
+              "objID": "8e1f4c7a-63a1-4c22-9f48-1c82b7d019a2",
+              "type": "LVGLLabelWidget",
+              "left": 16,
+              "top": 356,
+              "width": 240,
+              "height": 24,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "1d4c9a82-7f51-4e64-a319-5c40e1a8b211",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "deposit_done_countdown_placeholder",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [],
+              "widgetFlags": "",
+              "hiddenFlagType": "literal",
+              "clickableFlag": false,
+              "clickableFlagType": "literal",
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "a72c38f1-92e4-4b08-8f61-7d5b2c0a3e91",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "text_color": "#415970",
+                      "text_font": "MONTSERRAT_14",
+                      "text_align": "CENTER",
+                      "bg_opa": 0,
+                      "pad_left": 0,
+                      "pad_right": 0,
+                      "pad_top": 0,
+                      "pad_bottom": 0
+                    }
+                  }
+                }
+              },
+              "groupIndex": 0,
+              "text": "Kembali ke Beranda dalam 10 detik",
+              "textType": "literal",
+              "longMode": "WRAP",
+              "recolor": false,
+              "useStaticText": true
             },
             {
               "objID": "b45dc097-2cbb-4fc3-be34-f1d56b173b33",
