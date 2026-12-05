@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <cstring>
 
+#include "BookingStorage.h"
 #include "ui/eez-flow.h"
 #include "ui/screens.h"
 #include "ui/vars.h"
@@ -69,13 +70,18 @@ lv_obj_t *findSummaryLabelRecursive(lv_obj_t *parent) {
 
 } // namespace
 
-void LockerAvailability::begin() {
-  for (uint8_t i = 0; i < LOCKER_COUNT; ++i) {
-    occupied_[i] = false;
-  }
+void LockerAvailability::begin(const BookingStorage *storage) {
+  storage_ = storage;
   discoverDepositCards();
   discoverPickupCards();
   discoverBerandaSummary();
+  syncFromStorage();
+}
+
+void LockerAvailability::syncFromStorage() {
+  for (uint8_t i = 0; i < LOCKER_COUNT; ++i) {
+    occupied_[i] = storage_ != nullptr ? storage_->hasBooking(i) : false;
+  }
   syncUi();
 }
 

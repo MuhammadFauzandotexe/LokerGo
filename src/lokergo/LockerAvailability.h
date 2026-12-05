@@ -3,12 +3,15 @@
 #include <lvgl.h>
 #include <stdint.h>
 
+class BookingStorage;
+
 class LockerAvailability {
 public:
   static constexpr uint8_t LOCKER_COUNT = 4;
 
   // Call once after ui_init() to replace static EEZ Studio mocks with real state.
-  void begin();
+  void begin(const BookingStorage *storage = nullptr);
+  void syncFromStorage();
 
   void setOccupied(uint8_t index, bool occupied);
   bool isOccupied(uint8_t index) const;
@@ -32,6 +35,7 @@ private:
   void applyPickupCardState(uint8_t index);
   void updateBerandaSummary();
 
+  const BookingStorage *storage_ = nullptr;
   bool occupied_[LOCKER_COUNT]{false, false, false, false};
   LockerCard depositCards_[LOCKER_COUNT]{};
   LockerCard pickupCards_[LOCKER_COUNT]{};

@@ -8,6 +8,8 @@
 #include <freertos/task.h>
 #include <time.h>
 
+#include "BookingStorage.h"
+#include "LockerAvailability.h"
 #include "ui/eez-flow.h"
 #include "ui/fonts.h"
 #include "ui/screens.h"
@@ -121,7 +123,10 @@ void QrisPaymentFlow::setInquiryTimeoutMs(uint32_t timeoutMs) {
       timeoutMs < MIN_INQUIRY_TIMEOUT_MS ? MIN_INQUIRY_TIMEOUT_MS : timeoutMs;
 }
 
-void QrisPaymentFlow::begin() {
+void QrisPaymentFlow::begin(BookingStorage *bookingStorage,
+                            LockerAvailability *lockerAvailability) {
+  bookingStorage_ = bookingStorage;
+  lockerAvailability_ = lockerAvailability;
   activeInstance_ = this;
   if (originalReplacePageHook_ == nullptr &&
       eez::flow::replacePageHook != replacePageInterceptor) {
@@ -359,7 +364,14 @@ void QrisPaymentFlow::handleTaskCompletion() {
     }
 
     hideOverlay();
-    updateAmountLabel(confirmedLocker_);
+    char bookedLocker[sizeof(confirmedLocker_)];
+    char bookedPhone[sizeof(confirmedPhone_)];
+    char bookedPin[sizeof(confirmedPin_)];
+    copyText(bookedLocker, sizeof(bookedLocker), confirmedLocker_);
+    copyText(bookedPhone, sizeof(bookedPhone), confirmedPhone_);
+    copyText(bookedPin, sizeof(bookedPin), confirmedPin_);
+
+    updateAmountLabel(bookedLocker);
     clearConfirmedInputs();
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_LOKERGO_HP,
                                  eez::StringValue(""));
@@ -371,7 +383,7 @@ void QrisPaymentFlow::handleTaskCompletion() {
     updateCountdownLabel((config_.inquiryTimeoutMs + 999UL) / 1000UL);
     navigateToScreen(SCREEN_ID_QRIS_PAGE, pendingAnimType_, pendingAnimSpeed_,
                      pendingAnimDelay_);
-    startInquiry();
+    startInquiry(bookedLocker, bookedPhone, bookedPin);
     return;
   }
 
@@ -380,10 +392,14 @@ void QrisPaymentFlow::handleTaskCompletion() {
   showErrorOverlay(friendlyErrorMessage(lastResult_));
 }
 
-void QrisPaymentFlow::startInquiry() {
+void QrisPaymentFlow::startInquiry(const char *locker, const char *phone,
+                                   const char *pin) {
   ++inquirySessionId_;
   pollingInquiryUrl_[0] = '\0';
   pollingOrderId_[0] = '\0';
+  pollingLocker_[0] = '\0';
+  pollingPhone_[0] = '\0';
+  pollingPin_[0] = '\0';
   lastInquiryResult_ = MidtransQrisClient::StatusResult{};
 
   if (lastResult_.inquiryUrl.isEmpty()) {
@@ -396,6 +412,9 @@ void QrisPaymentFlow::startInquiry() {
            lastResult_.inquiryUrl.c_str());
   copyText(pollingOrderId_, sizeof(pollingOrderId_),
            lastResult_.orderId.c_str());
+  copyText(pollingLocker_, sizeof(pollingLocker_), locker);
+  copyText(pollingPhone_, sizeof(pollingPhone_), phone);
+  copyText(pollingPin_, sizeof(pollingPin_), pin);
 
   const uint32_t now = millis();
   inquiryStartedAtMs_ = now;
@@ -413,6 +432,9 @@ void QrisPaymentFlow::stopInquiry() {
   ++inquirySessionId_;
   pollingInquiryUrl_[0] = '\0';
   pollingOrderId_[0] = '\0';
+  pollingLocker_[0] = '\0';
+  pollingPhone_[0] = '\0';
+  pollingPin_[0] = '\0';
   seenQrisScreen_ = false;
   if (state_ == State::Polling) {
     state_ = State::Idle;
@@ -551,6 +573,7 @@ void QrisPaymentFlow::drainInquiryResult() {
   if (result.isPaid()) {
     Serial.printf("[QRIS] Pembayaran berhasil order=%s transaksi=%s\n",
                   pollingOrderId_, result.transactionId.c_str());
+    persistPaidBooking(result);
     stopInquiry();
     navigateToScreen(SCREEN_ID_PAYMENT_SUCCESS_PAGE);
     return;
@@ -561,6 +584,29 @@ void QrisPaymentFlow::drainInquiryResult() {
                   pollingOrderId_, result.transactionStatus.c_str());
     stopInquiry();
     navigateToScreen(SCREEN_ID_LOKER_GO_QRIS_EXPIRED);
+  }
+}
+
+void QrisPaymentFlow::persistPaidBooking(
+    const MidtransQrisClient::StatusResult &result) {
+  if (bookingStorage_ == nullptr) {
+    return;
+  }
+
+  BookingStorage::BookingRecord record{};
+  record.active = true;
+  record.opened = false;
+  copyText(record.lockerCode, sizeof(record.lockerCode), pollingLocker_);
+  copyText(record.phone, sizeof(record.phone), pollingPhone_);
+  copyText(record.pin, sizeof(record.pin), pollingPin_);
+  copyText(record.orderId, sizeof(record.orderId), pollingOrderId_);
+  copyText(record.transactionId, sizeof(record.transactionId),
+           result.transactionId.c_str());
+  record.amount = config_.amount;
+  record.paidAtEpoch = static_cast<int64_t>(time(nullptr));
+
+  if (bookingStorage_->saveBooking(record) && lockerAvailability_ != nullptr) {
+    lockerAvailability_->syncFromStorage();
   }
 }
 

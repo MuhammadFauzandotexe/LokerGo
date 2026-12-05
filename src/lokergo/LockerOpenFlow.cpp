@@ -2,7 +2,9 @@
 
 #include <Arduino.h>
 #include <cstring>
+#include <time.h>
 
+#include "BookingStorage.h"
 #include "ui/eez-flow.h"
 #include "ui/screens.h"
 #include "ui/vars.h"
@@ -90,7 +92,8 @@ void LockerOpenFlow::setAutoHomeTimeoutMs(uint32_t timeoutMs) {
       timeoutMs < MIN_AUTO_HOME_TIMEOUT_MS ? MIN_AUTO_HOME_TIMEOUT_MS : timeoutMs;
 }
 
-void LockerOpenFlow::begin() {
+void LockerOpenFlow::begin(BookingStorage *bookingStorage) {
+  bookingStorage_ = bookingStorage;
   configureOpenLockerScreen();
   configureDepositDoneScreen();
 }
@@ -115,6 +118,9 @@ void LockerOpenFlow::openLocker(const char *lockerCode) {
   const char *code =
       (lockerCode != nullptr && *lockerCode != '\0') ? lockerCode : "UNKNOWN";
   Serial.printf("[LOCKER] Membuka loker %s\n", code);
+  if (bookingStorage_ != nullptr) {
+    bookingStorage_->markOpened(code, static_cast<int64_t>(time(nullptr)));
+  }
 }
 
 void LockerOpenFlow::configureOpenLockerScreen() {

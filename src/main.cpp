@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <lvgl.h>
 
+#include "lokergo/BookingStorage.h"
 #include "lokergo/FlowDebugLogger.h"
 #include "lokergo/LockerAvailability.h"
 #include "lokergo/LockerOpenFlow.h"
@@ -32,6 +33,7 @@ static constexpr QrisPaymentFlow::Config QRIS_CONFIG{
     QRIS_INQUIRY_INTERVAL_MS,
     QRIS_INQUIRY_TIMEOUT_MS,
 };
+static BookingStorage bookingStorage;
 static QrisPaymentFlow qrisPaymentFlow(QRIS_CONFIG);
 static LockerAvailability lockerAvailability;
 static constexpr uint32_t DEPOSIT_DONE_AUTO_HOME_MS = 10UL * 1000UL;
@@ -147,9 +149,10 @@ void setup() {
   lv_obj_align( label, LV_ALIGN_CENTER, 0, 0 );
 #endif
   ui_init();
-  lockerAvailability.begin();
-  qrisPaymentFlow.begin();
-  lockerOpenFlow.begin();
+  bookingStorage.begin();
+  lockerAvailability.begin(&bookingStorage);
+  qrisPaymentFlow.begin(&bookingStorage, &lockerAvailability);
+  lockerOpenFlow.begin(&bookingStorage);
   if constexpr (ENABLE_FLOW_DEBUG_LOG) {
     FlowDebugLogger::begin();
   }

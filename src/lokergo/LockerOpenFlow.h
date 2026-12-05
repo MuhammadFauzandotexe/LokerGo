@@ -3,6 +3,8 @@
 #include <lvgl.h>
 #include <stdint.h>
 
+class BookingStorage;
+
 class LockerOpenFlow {
 public:
   struct Config {
@@ -13,7 +15,7 @@ public:
   explicit LockerOpenFlow(Config config);
 
   // Call once after ui_init().
-  void begin();
+  void begin(BookingStorage *bookingStorage = nullptr);
   void tick();
 
   void setAutoHomeTimeoutMs(uint32_t timeoutMs);
@@ -35,6 +37,7 @@ private:
   void navigateToHome();
 
   Config config_;
+  BookingStorage *bookingStorage_ = nullptr;
   bool openLockerRequested_ = false;
   bool autoHomeActive_ = false;
   bool seenDepositDoneScreen_ = false;

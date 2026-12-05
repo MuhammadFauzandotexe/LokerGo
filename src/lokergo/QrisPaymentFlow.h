@@ -6,6 +6,9 @@
 
 #include "MidtransQrisClient.h"
 
+class BookingStorage;
+class LockerAvailability;
+
 class QrisPaymentFlow {
 public:
   struct Config {
@@ -19,7 +22,8 @@ public:
       : QrisPaymentFlow(Config{amount, 3000, 180000}) {}
 
   // Call once after ui_init() to intercept navigation to QRISPage.
-  void begin();
+  void begin(BookingStorage *bookingStorage = nullptr,
+             LockerAvailability *lockerAvailability = nullptr);
   void tick();
 
   void setInquiryIntervalMs(uint32_t intervalMs);
@@ -66,9 +70,10 @@ private:
   void charge();
   void handleTaskCompletion();
 
-  void startInquiry();
+  void startInquiry(const char *locker, const char *phone, const char *pin);
   void stopInquiry();
   void tickInquiry();
+  void persistPaidBooking(const MidtransQrisClient::StatusResult &result);
   void updateAmountLabel(const char *locker) const;
   void updateCountdownLabel(uint32_t remainingSeconds);
   void launchInquiryTask();
@@ -85,6 +90,8 @@ private:
   static ReplacePageFn originalReplacePageHook_;
 
   Config config_;
+  BookingStorage *bookingStorage_ = nullptr;
+  LockerAvailability *lockerAvailability_ = nullptr;
   State state_ = State::Idle;
   std::atomic<TaskOutcome> taskOutcome_{TaskOutcome::None};
   bool retryRequested_ = false;
@@ -108,6 +115,9 @@ private:
   bool seenQrisScreen_ = false;
   char pollingInquiryUrl_[256]{};
   char pollingOrderId_[48]{};
+  char pollingLocker_[4]{};
+  char pollingPhone_[24]{};
+  char pollingPin_[8]{};
   char activeInquiryUrl_[256]{};
   char activeOrderId_[48]{};
   std::atomic<bool> inquiryTaskRunning_{false};
